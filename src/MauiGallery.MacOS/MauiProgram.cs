@@ -30,6 +30,8 @@ public static class MauiProgram
         builder
             .UseMauiAppMacOS<App>()
             .AddMacOSEssentials()
+            .TrackWindowFrames()
+            .PaintBorderGradients()
             .UseFoldable()
             .UseFluentIcons()
             .ConfigureFonts(fonts =>
