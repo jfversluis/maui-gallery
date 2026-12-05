@@ -44,11 +44,11 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Show the Add item" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Show the Add item" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="PrimaryShowAdd" Grid.Column="1" IsToggled="True" Toggled="OnPrimaryOptionChanged" AutomationId="option-primary-add" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Show the Share item" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Show the Share item" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="PrimaryShowShare" Grid.Column="1" IsToggled="False" Toggled="OnPrimaryOptionChanged" AutomationId="option-primary-share" />
                         </Grid>
                     </VerticalStackLayout>
@@ -74,7 +74,7 @@
                        AutomationId="sample-secondary-hint" />
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Show the secondary items" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="Show the secondary items" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="SecondaryShow" Grid.Column="1" IsToggled="True" Toggled="OnSecondaryOptionChanged" AutomationId="option-secondary-show" />
                     </Grid>
                 </ControlExample.Options>

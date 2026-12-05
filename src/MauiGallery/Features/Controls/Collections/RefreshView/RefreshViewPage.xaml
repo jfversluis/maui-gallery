@@ -71,7 +71,7 @@
                         <Label Text="RefreshColor" Style="{StaticResource OptionLabel}" />
                         <SwatchPicker x:Name="ListColor" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="IsRefreshEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsRefreshEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ListEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-refresh-enabled" />
                         </Grid>
                     </VerticalStackLayout>

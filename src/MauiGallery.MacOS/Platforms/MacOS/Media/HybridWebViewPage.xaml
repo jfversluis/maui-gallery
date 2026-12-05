@@ -13,6 +13,7 @@
                     <Button Text="HybridWebView documentation"
                             Style="{StaticResource LinkButton}"
                             HorizontalOptions="Start"
+                            Margin="-8,0,0,0"
                             Clicked="OnDocsClicked"
                             AutomationId="hybrid-macos-docs" />
                 </VerticalStackLayout>

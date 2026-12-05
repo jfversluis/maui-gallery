@@ -131,8 +131,7 @@
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference ScrollToItem}, StringFormat='Item: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="ScrollToItem" Grid.Column="1" Minimum="1" Maximum="30" Increment="1" Value="15" ValueChanged="OnScrollToItemChanged" AutomationId="option-scroll-to-item" />
                         </Grid>
                         <Label Text="ScrollToPosition" Style="{StaticResource OptionLabel}" />
@@ -141,7 +140,7 @@
                                 SelectedIndex="2"
                                 AutomationId="option-scroll-to-position" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Animated" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Animated" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ScrollToAnimated" Grid.Column="1" IsToggled="True" AutomationId="option-scroll-to-animated" />
                         </Grid>
                     </VerticalStackLayout>

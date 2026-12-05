@@ -42,7 +42,7 @@
                     </Grid>
                     <BoxView Style="{StaticResource Divider}" />
                     <Grid ColumnDefinitions="*,Auto" Padding="20,16">
-                        <Label Text="Overline" Style="{StaticResource TextOverline}" />
+                        <Label Text="Overline" Style="{StaticResource TextOverline}" VerticalOptions="Center" />
                         <Label Grid.Column="1" Text="SemiBold · 11 · caps" Style="{StaticResource TextCaption}" VerticalOptions="Center" />
                     </Grid>
                     <BoxView Style="{StaticResource Divider}" />
@@ -63,7 +63,7 @@
                        FontAutoScalingEnabled="{Binding IsToggled, Source={x:Reference AutoScale}, x:DataType=Switch}" />
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="FontAutoScalingEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="FontAutoScalingEnabled" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="AutoScale" Grid.Column="1" IsToggled="True" />
                     </Grid>
                 </ControlExample.Options>

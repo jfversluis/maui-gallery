@@ -19,6 +19,11 @@ public partial class AppShell : Shell
     internal static readonly bool IsDesktop = DeviceInfo.Platform == DevicePlatform.WinUI || DeviceInfo.Platform == DevicePlatform.MacCatalyst
         || DeviceInfo.Platform == DevicePlatform.macOS || OperatingSystem.IsLinux();
 
+    // TODO(maui-bug): the AppKit backend's ShellHandler doesn't show FlyoutContent, and has no button to open a collapsed
+    // flyout. On macOS the Shell's own native sidebar (Platforms/MacOS/AppShell.MacOS.cs in the macOS head) replaces
+    // SidebarView, and stays docked at every window width, as in other Mac apps.
+    private static readonly bool UsesNativeSidebar = DeviceInfo.Platform == DevicePlatform.macOS;
+
     /// <param name="createSidebar">
     /// Creates the sidebar. Phones navigate with tabs and never show it, so it is only created once a window needs it.
     /// </param>
@@ -67,7 +72,8 @@ public partial class AppShell : Shell
 
     private void OnSearchClicked(object? sender, EventArgs e)
     {
-        if (FlyoutBehavior == FlyoutBehavior.Disabled)
+        // Without the gallery's sidebar there is no search box to focus, so open the Search page.
+        if (FlyoutBehavior == FlyoutBehavior.Disabled || UsesNativeSidebar)
         {
             _viewModel.GoToCommand.Execute(Features.Catalog.Routes.Search);
             return;
@@ -89,10 +95,11 @@ public partial class AppShell : Shell
         {
             NavigationChrome.Tabs => FlyoutBehavior.Disabled,
             NavigationChrome.DockedSidebar => FlyoutBehavior.Locked,
+            _ when UsesNativeSidebar => FlyoutBehavior.Locked,
             _ => FlyoutBehavior.Flyout,
         };
 
-        if (!useTabs && _sidebar is null)
+        if (!useTabs && _sidebar is null && !UsesNativeSidebar)
         {
             _sidebar = _createSidebar();
             FlyoutContent = _sidebar;

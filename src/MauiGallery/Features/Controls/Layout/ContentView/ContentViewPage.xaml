@@ -51,8 +51,7 @@
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference RatingMaximum}, StringFormat='Maximum: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="RatingMaximum" Grid.Column="1" Minimum="3" Maximum="7" Value="5" AutomationId="option-rating-maximum" />
                         </Grid>
                         <Label Text="Color" Style="{StaticResource OptionLabel}" />
@@ -72,7 +71,7 @@
                             XamlSource="ContentViewSection.xaml.txt"
                             CSharpSource="ContentViewSection.cs.txt">
                 <SectionView x:Name="Section" Title="Notifications" WidthRequest="280" AutomationId="sample-section">
-                    <VerticalStackLayout>
+                    <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="Messages" VerticalOptions="Center" />
                             <Switch Grid.Column="1" IsToggled="True" AutomationId="sample-section-messages" />

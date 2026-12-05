@@ -64,7 +64,7 @@
                                 SelectedIndexChanged="OnUrlAddressChanged"
                                 AutomationId="option-webview-url" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,4,0,0">
-                            <Label Text="Open other sites in the browser" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Open other sites in the browser" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="UrlExternal" Grid.Column="1" IsToggled="False" Toggled="OnUrlExternalToggled" AutomationId="option-webview-external" />
                         </Grid>
                     </VerticalStackLayout>

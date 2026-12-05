@@ -19,8 +19,12 @@ var section = new SectionView
     Title = "Notifications",
     Content = new VerticalStackLayout
     {
-        CreateToggleRow("Messages", isToggled: true),
-        CreateToggleRow("Reminders", isToggled: false),
+        Spacing = 8,
+        Children =
+        {
+            CreateToggleRow("Messages", isToggled: true),
+            CreateToggleRow("Reminders", isToggled: false),
+        },
     },
 };
 

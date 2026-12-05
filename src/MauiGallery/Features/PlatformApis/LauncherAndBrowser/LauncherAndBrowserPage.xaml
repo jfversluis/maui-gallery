@@ -111,7 +111,7 @@
                                 SelectedItem="{.NavigationMode}"
                                 AutomationId="option-map-mode" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="Use the address" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Use the address" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="MapAddress" Grid.Column="1" IsToggled="{UseAddress}" AutomationId="option-map-address" />
                         </Grid>
                     </VerticalStackLayout>

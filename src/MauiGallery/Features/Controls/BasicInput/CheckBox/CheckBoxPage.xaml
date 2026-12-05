@@ -25,13 +25,13 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsChecked" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsChecked" Style="{StaticResource OptionInlineLabel}" />
                             <Switch Grid.Column="1"
                                     IsToggled="{Binding IsChecked, Source={x:Reference BasicCheckBox}, x:DataType=CheckBox}"
                                     AutomationId="option-basic-checked" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-basic-enabled" />
                         </Grid>
                     </VerticalStackLayout>

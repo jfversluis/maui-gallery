@@ -60,7 +60,8 @@
     <EmbeddedResource Include="..\MauiGallery\Features\Media\Image\Assets\night_sky.png"
                       LogicalName="MauiGallery.Images.night_sky.png" />
 
-    <MauiIcon Include="..\MauiGallery\Resources\AppIcon\appicon.svg" ForegroundFile="..\MauiGallery\Resources\AppIcon\appiconfg.svg" Color="#4F46E5" />
+    <!-- The backend builds AppIcon.icns from this file alone (no ForegroundFile), so it holds both icon layers. -->
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" />
     <MauiImage Include="..\MauiGallery\Resources\Images\*" />
     <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
     <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />

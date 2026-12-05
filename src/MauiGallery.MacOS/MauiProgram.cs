@@ -30,6 +30,29 @@ public static class MauiProgram
         builder
             .UseMauiAppMacOS<App>()
             .AddMacOSEssentials()
+            .UseUnsupportedOrientationSensor()
+            .TrackWindowFrames()
+            .PaintGradientBackgrounds()
+            .BindCollectionViewHeaders()
+            .RefreshButtonTitles()
+            .SyncMenuBar()
+            .BuildContextMenus()
+            .MapSliderTrackFill()
+            .LoadWebViewAppPackageFiles()
+            .InheritLabelTextStyleInSpans()
+            .UseDrawnShapes()
+            .UseTemplatedRadioButtons()
+            .UseConstrainedLabels()
+            .AlignLabelTextVertically()
+            .UseGalleryBorders()
+            .PlaceViewsLikeMaui()
+            .ShowSelectionStates()
+            .UseMeasuredDatePickers()
+            .ShowAllToolbarItems()
+            .CastImageShadows()
+            .UseMeasuredSwipeViews()
+            .UseMeasuredEditors()
+            .DrawBorderlessImageButtons()
             .UseFoldable()
             .UseFluentIcons()
             .ConfigureFonts(fonts =>
@@ -48,6 +71,9 @@ public static class MauiProgram
             // After UseMediaSamples: its AddMauiBlazorWebView registers .NET MAUI's own BlazorWebView handler, which
             // has no AppKit implementation, and this selects the backend's instead.
             .AddMacOSBlazorWebView();
+        builder.SizeWebViewsByRequests();
+        TemplatedIndicatorViewHandler.Register(builder);
+        builder.KeepControlsAtLeadingEdge();
 
         var catalog = new GalleryCatalog();
         builder.Services

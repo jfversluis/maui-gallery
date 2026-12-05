@@ -122,7 +122,7 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Shell.NavBarIsVisible" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Shell.NavBarIsVisible" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ChromeNavBar"
                                     Grid.Column="1"
                                     IsToggled="True"
@@ -130,7 +130,7 @@
                                     AutomationId="option-chrome-navbar" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Shell.TabBarIsVisible" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Shell.TabBarIsVisible" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ChromeTabBar"
                                     Grid.Column="1"
                                     IsToggled="True"

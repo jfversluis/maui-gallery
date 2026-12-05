@@ -212,6 +212,14 @@
                                             <Setter Property="Text" Value="Running on Windows" />
                                         </VisualState.Setters>
                                     </VisualState>
+                                    <VisualState x:Name="macOS">
+                                        <VisualState.StateTriggers>
+                                            <DeviceStateTrigger Device="macOS" />
+                                        </VisualState.StateTriggers>
+                                        <VisualState.Setters>
+                                            <Setter Property="Text" Value="Running on macOS" />
+                                        </VisualState.Setters>
+                                    </VisualState>
                                 </VisualStateGroup>
                             </VisualStateGroupList>
                         </VisualStateManager.VisualStateGroups>
@@ -246,7 +254,7 @@
                 <ControlExample.Options>
                     <HorizontalStackLayout Spacing="8">
                         <CheckBox x:Name="StateExpress" AutomationId="option-trigger-express" />
-                        <Label Text="Express shipping (IsChecked)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" Margin="0" />
+                        <Label Text="Express shipping (IsChecked)" Style="{StaticResource OptionInlineLabel}" />
                     </HorizontalStackLayout>
                 </ControlExample.Options>
             </ControlExample>

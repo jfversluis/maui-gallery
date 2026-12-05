@@ -121,26 +121,22 @@
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference PlacementRow}, StringFormat='Grid.Row: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="PlacementRow" Grid.Column="1" Minimum="0" Maximum="2" Value="0" ValueChanged="OnPlacementChanged" AutomationId="option-placement-row" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference PlacementColumn}, StringFormat='Grid.Column: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="PlacementColumn" Grid.Column="1" Minimum="0" Maximum="2" Value="0" ValueChanged="OnPlacementChanged" AutomationId="option-placement-column" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference PlacementRowSpan}, StringFormat='Grid.RowSpan: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="PlacementRowSpan" Grid.Column="1" Minimum="1" Maximum="3" Value="1" ValueChanged="OnPlacementChanged" AutomationId="option-placement-row-span" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference PlacementColumnSpan}, StringFormat='Grid.ColumnSpan: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="PlacementColumnSpan" Grid.Column="1" Minimum="1" Maximum="3" Value="2" ValueChanged="OnPlacementChanged" AutomationId="option-placement-column-span" />
                         </Grid>
                     </VerticalStackLayout>

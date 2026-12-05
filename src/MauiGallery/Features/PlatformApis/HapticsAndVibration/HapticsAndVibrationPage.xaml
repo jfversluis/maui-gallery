@@ -56,7 +56,7 @@
                 </VerticalStackLayout>
                 <ControlExample.Options>
                     <Grid x:Name="DialOptions" x:DataType="HapticsViewModel" ColumnDefinitions="*,Auto">
-                        <Label Text="Haptics" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="Haptics" Style="{StaticResource OptionInlineLabel}" />
                         <Switch Grid.Column="1" IsToggled="{UseHaptics}" AutomationId="option-haptics-enabled" />
                     </Grid>
                 </ControlExample.Options>
