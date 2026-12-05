@@ -128,6 +128,9 @@ internal sealed class ConstrainedLabelHandler : LabelHandler
     public static MauiAppBuilder Register(MauiAppBuilder builder) =>
         builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<Label, ConstrainedLabelHandler>());
 
+    protected override Microsoft.Maui.Platforms.MacOS.Platform.MauiNSTextField CreatePlatformView() =>
+        new VerticallyAlignedTextField();
+
     public override Size GetDesiredSize(double widthConstraint, double heightConstraint) => VirtualView is { } label
         ? base.GetDesiredSize(MeasureConstraints.Width(label, widthConstraint), MeasureConstraints.Height(label, heightConstraint))
         : base.GetDesiredSize(widthConstraint, heightConstraint);

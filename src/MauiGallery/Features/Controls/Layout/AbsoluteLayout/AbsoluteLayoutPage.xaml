@@ -67,7 +67,7 @@
                                Style="{StaticResource OptionLabel}" />
                         <Slider x:Name="ProportionalY" Minimum="0" Maximum="1" Value="0.5" ValueChanged="OnProportionalChanged" AutomationId="option-proportional-y" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Proportional size too (All)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Proportional size too (All)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ProportionalSize" Grid.Column="1" Toggled="OnProportionalChanged" AutomationId="option-proportional-size" />
                         </Grid>
                     </VerticalStackLayout>
@@ -118,12 +118,11 @@
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference BadgeCount}, StringFormat='Unread: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="BadgeCount" Grid.Column="1" Minimum="0" Maximum="200" Increment="9" Value="3" ValueChanged="OnBadgeCountChanged" AutomationId="option-badge-count" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Online" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Online" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BadgeOnline" Grid.Column="1" IsToggled="True" AutomationId="option-badge-online" />
                         </Grid>
                     </VerticalStackLayout>

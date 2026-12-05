@@ -120,6 +120,16 @@
         <Setter Property="Margin" Value="0,4,0,0" />
     </Style>
 
+    <!--
+        An option's name beside its control, such as a Switch or CheckBox, centred on it and kept clear of it. Without
+        the extra line height, which iOS and macOS add above the text, the text itself is centred, not the line box.
+    -->
+    <Style x:Key="OptionInlineLabel" TargetType="Label" BasedOn="{StaticResource OptionLabel}">
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="LineHeight" Value="1" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="BackgroundColor" Value="{DynamicResource ColorSurface}" />
         <Setter Property="Stroke" Value="{DynamicResource BrushOutline}" />

@@ -38,8 +38,7 @@
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference CircularCount}, StringFormat='Children: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="CircularCount" Grid.Column="1" Minimum="3" Maximum="12" Value="12" ValueChanged="OnCircularCountChanged" AutomationId="option-circular-count" />
                         </Grid>
                         <Label Text="{Binding Value, Source={x:Reference CircularStartAngle}, StringFormat='StartAngle: {0:0}°', x:DataType=Slider}"

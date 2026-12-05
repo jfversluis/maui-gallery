@@ -254,7 +254,7 @@
                 <ControlExample.Options>
                     <HorizontalStackLayout Spacing="8">
                         <CheckBox x:Name="StateExpress" AutomationId="option-trigger-express" />
-                        <Label Text="Express shipping (IsChecked)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" Margin="0" />
+                        <Label Text="Express shipping (IsChecked)" Style="{StaticResource OptionInlineLabel}" />
                     </HorizontalStackLayout>
                 </ControlExample.Options>
             </ControlExample>

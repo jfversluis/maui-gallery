@@ -148,11 +148,11 @@ internal static class ViewPlacement
         {
             frame = new Rect(parentWidth - frame.Right, frame.Y, frame.Width, frame.Height);
 
-            // A switch keeps its own size at the leading edge, here the right (see LeadingSwitchHandler).
-            if (view is NSSwitch && virtualView.HorizontalLayoutAlignment == Microsoft.Maui.Primitives.LayoutAlignment.Fill &&
-                view.IntrinsicContentSize.Width is var switchWidth && switchWidth > 0 && frame.Width > switchWidth)
+            // A switch or stepper keeps its own size at the leading edge, here the right (see LeadingControls).
+            if (view is NSSwitch or NSStepper && virtualView.HorizontalLayoutAlignment == Microsoft.Maui.Primitives.LayoutAlignment.Fill &&
+                view.IntrinsicContentSize.Width is var controlWidth && controlWidth > 0 && frame.Width > controlWidth)
             {
-                frame = new Rect(frame.Right - switchWidth, frame.Y, switchWidth, frame.Height);
+                frame = new Rect(frame.Right - controlWidth, frame.Y, controlWidth, frame.Height);
             }
         }
 

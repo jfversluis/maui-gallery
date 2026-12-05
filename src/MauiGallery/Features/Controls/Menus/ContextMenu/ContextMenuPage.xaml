@@ -79,7 +79,7 @@
                 </Border>
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="IsEnabled (Delete)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="IsEnabled (Delete)" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="BasicDeleteEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-basic-delete-enabled" />
                     </Grid>
                 </ControlExample.Options>

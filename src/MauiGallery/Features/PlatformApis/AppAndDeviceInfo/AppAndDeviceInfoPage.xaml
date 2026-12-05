@@ -108,7 +108,7 @@
                 </Grid>
                 <ControlExample.Options>
                     <Grid x:Name="DisplayOptions" x:DataType="DisplayInfoViewModel" ColumnDefinitions="*,Auto">
-                        <Label Text="KeepScreenOn" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="KeepScreenOn" Style="{StaticResource OptionInlineLabel}" />
                         <Switch Grid.Column="1" IsToggled="{KeepScreenOn}" AutomationId="option-display-keep-on" />
                     </Grid>
                 </ControlExample.Options>

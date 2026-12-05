@@ -29,7 +29,7 @@
                 </VerticalStackLayout>
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="AllowDecimals" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="AllowDecimals" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="ValidationDecimals" Grid.Column="1" AutomationId="option-behavior-decimals" />
                     </Grid>
                 </ControlExample.Options>
@@ -56,7 +56,7 @@
                 </VerticalStackLayout>
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="SelectAllOnFocus.IsEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="SelectAllOnFocus.IsEnabled" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="AttachedEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-behavior-select-all" />
                     </Grid>
                 </ControlExample.Options>

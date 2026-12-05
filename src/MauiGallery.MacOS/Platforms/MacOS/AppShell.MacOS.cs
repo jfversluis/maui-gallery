@@ -16,13 +16,23 @@ public partial class AppShell
         ["settings"] = "gearshape",
     };
 
-    partial void ApplyPlatformLayout()
+    partial void ApplyPlatformLayout() => UpdateTitlebar();
+
+    private void UpdateTitlebar()
     {
         // The backend's titlebar is transparent by default, so content scrolled up showed through the toolbar's Back
-        // button and title. With the standard toolbar material, AppKit blurs the content underneath instead.
-        if (Window is { } window && MacOSWindow.GetTitlebarTransparent(window))
+        // button and title. With the standard toolbar material, AppKit blurs the content underneath instead. A page
+        // whose content stays below the toolbar (Search, whose results scroll under its search field) would get a
+        // solid bar with a separator there, unlike every other page, so its titlebar stays transparent.
+        if (Window is not { } window)
         {
-            MacOSWindow.SetTitlebarTransparent(window, false);
+            return;
+        }
+
+        var scrollsUnderTitlebar = CurrentPage is not ContentPage page || page.Content is ScrollView or ItemsView;
+        if (MacOSWindow.GetTitlebarTransparent(window) == scrollsUnderTitlebar)
+        {
+            MacOSWindow.SetTitlebarTransparent(window, !scrollsUnderTitlebar);
         }
     }
 
@@ -30,6 +40,7 @@ public partial class AppShell
     {
         // Read when the Shell's handler is created, so it has to be set before then.
         MacOSShell.SetUseNativeSidebar(this, true);
+        Navigated += (_, _) => UpdateTitlebar();
 
         // The native sidebar is a translucent NSVisualEffectView, like other Mac apps' sidebars; a background color
         // would paint over it.

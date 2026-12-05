@@ -61,11 +61,11 @@
                         <Label Text="BackButtonTitle" Style="{StaticResource OptionLabel}" />
                         <Entry x:Name="BarBackTitle" Text="Inbox" Placeholder="Previous page's title" AutomationId="option-bar-back-title" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="HasBackButton (pushed pages)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="HasBackButton (pushed pages)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BarBackButton" Grid.Column="1" IsToggled="True" AutomationId="option-bar-back-button" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="HasNavigationBar (pushed pages)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="HasNavigationBar (pushed pages)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BarNavigationBar" Grid.Column="1" IsToggled="True" AutomationId="option-bar-navigation-bar" />
                         </Grid>
                     </VerticalStackLayout>

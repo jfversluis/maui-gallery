@@ -43,6 +43,7 @@ public static class MauiProgram
             .UseDrawnShapes()
             .UseTemplatedRadioButtons()
             .UseConstrainedLabels()
+            .AlignLabelTextVertically()
             .UseGalleryBorders()
             .PlaceViewsLikeMaui()
             .ShowSelectionStates()
@@ -72,7 +73,7 @@ public static class MauiProgram
             .AddMacOSBlazorWebView();
         builder.SizeWebViewsByRequests();
         TemplatedIndicatorViewHandler.Register(builder);
-        LeadingSwitchHandler.Register(builder);
+        builder.KeepControlsAtLeadingEdge();
 
         var catalog = new GalleryCatalog();
         builder.Services

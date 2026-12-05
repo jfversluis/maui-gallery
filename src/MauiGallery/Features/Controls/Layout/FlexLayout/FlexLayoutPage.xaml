@@ -183,14 +183,12 @@
                                 AutomationId="option-items-basis" />
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference ItemsGrow}, StringFormat='Grow, second tile: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="ItemsGrow" Grid.Column="1" Minimum="0" Maximum="3" Value="1" ValueChanged="OnItemsChanged" AutomationId="option-items-grow" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference ItemsShrink}, StringFormat='Shrink, third tile: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="ItemsShrink" Grid.Column="1" Minimum="0" Maximum="3" Value="1" ValueChanged="OnItemsChanged" AutomationId="option-items-shrink" />
                         </Grid>
                     </VerticalStackLayout>

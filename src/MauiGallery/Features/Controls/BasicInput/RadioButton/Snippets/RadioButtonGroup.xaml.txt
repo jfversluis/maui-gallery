@@ -1,7 +1,8 @@
 <VerticalStackLayout x:DataType="local:SizeViewModel" Spacing="12">
     <VerticalStackLayout
         RadioButtonGroup.GroupName="size"
-        RadioButtonGroup.SelectedValue="{.Size}">
+        RadioButtonGroup.SelectedValue="{.Size}"
+        Spacing="4">
         <RadioButton Content="Small" Value="S" />
         <RadioButton Content="Medium" Value="M" />
         <RadioButton Content="Large" Value="L" />

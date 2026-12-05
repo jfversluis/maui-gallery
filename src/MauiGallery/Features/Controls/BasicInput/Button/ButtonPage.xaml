@@ -20,7 +20,7 @@
                         <Label Text="Text" Style="{StaticResource OptionLabel}" />
                         <Entry x:Name="BasicText" Text="Click me" AutomationId="option-basic-text" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="IsEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-basic-enabled" />
                         </Grid>
                     </VerticalStackLayout>
