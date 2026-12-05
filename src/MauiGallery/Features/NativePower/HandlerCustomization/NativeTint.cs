@@ -1,5 +1,11 @@
+#if MACOS
+// The AppKit backend's handlers have mappers of their own: customizations of .NET MAUI's EntryHandler.Mapper don't
+// reach its text fields, so customize the backend's EntryHandler instead.
+using EntryHandler = Microsoft.Maui.Platforms.MacOS.Handlers.EntryHandler;
+#else
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
+#endif
 
 namespace MauiGallery.Features.NativePower;
 
@@ -48,6 +54,8 @@ public static class NativeTint
             {
                 handler.PlatformView.SelectionHighlightColor = new Microsoft.UI.Xaml.Media.SolidColorBrush(color.ToWindowsColor());
             }
+#elif MACOS
+            TintCaret(handler.PlatformView, entry);
 #elif WEB
             // The caret, and the focus ring and other accents the browser draws for the <input>.
             if (handler.PlatformView is Microsoft.Maui.Platform.Web.WebElement input)
@@ -58,4 +66,40 @@ public static class NativeTint
             }
 #endif
         });
+
+#if MACOS
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Entry, object> TrackedEntries = [];
+
+    // AppKit draws the caret and selection of the field being edited in the window's shared field editor, which only
+    // exists while a field is focused, so the tint goes on when this entry gains focus and comes off when it loses it.
+    private static void TintCaret(AppKit.NSTextField field, Entry entry)
+    {
+        if (!TrackedEntries.TryGetValue(entry, out _))
+        {
+            TrackedEntries.Add(entry, new object());
+            entry.Focused += (_, _) => entry.Dispatcher.Dispatch(() => SetCaretColor(entry, GetColor(entry)));
+            entry.Unfocused += (_, _) => SetCaretColor(entry, null);
+        }
+
+        if (field.CurrentEditor is not null)
+        {
+            SetCaretColor(entry, GetColor(entry));
+        }
+    }
+
+    private static void SetCaretColor(Entry entry, Color? color)
+    {
+        if (entry.Handler?.PlatformView is not AppKit.NSTextField { CurrentEditor: AppKit.NSTextView editor })
+        {
+            return;
+        }
+
+        var tint = color is null ? null : AppKit.NSColor.FromSrgb(color.Red, color.Green, color.Blue, color.Alpha);
+        editor.InsertionPointColor = tint ?? AppKit.NSColor.Text;
+        editor.SelectedTextAttributes = new AppKit.NSStringAttributes
+        {
+            BackgroundColor = tint?.ColorWithAlphaComponent(0.3f) ?? AppKit.NSColor.SelectedTextBackground,
+        }.Dictionary;
+    }
+#endif
 }

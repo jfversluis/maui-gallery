@@ -56,6 +56,11 @@ public sealed partial class PermissionItem(string name, Permissions.BasePermissi
         {
             Message = "Not available on this device";
         }
+        catch (Exception ex) when (ex.GetType().Name == "NotImplementedInReferenceAssemblyException")
+        {
+            // .NET MAUI has no Permissions implementation for this platform; the exception type is internal.
+            Message = "Not available on this platform";
+        }
         catch (Exception ex)
         {
             Message = ex.Message;

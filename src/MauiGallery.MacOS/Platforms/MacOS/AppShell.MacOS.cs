@@ -16,10 +16,24 @@ public partial class AppShell
         ["settings"] = "gearshape",
     };
 
+    partial void ApplyPlatformLayout()
+    {
+        // The backend's titlebar is transparent by default, so content scrolled up showed through the toolbar's Back
+        // button and title. With the standard toolbar material, AppKit blurs the content underneath instead.
+        if (Window is { } window && MacOSWindow.GetTitlebarTransparent(window))
+        {
+            MacOSWindow.SetTitlebarTransparent(window, false);
+        }
+    }
+
     partial void InitializePlatformChrome()
     {
         // Read when the Shell's handler is created, so it has to be set before then.
         MacOSShell.SetUseNativeSidebar(this, true);
+
+        // The native sidebar is a translucent NSVisualEffectView, like other Mac apps' sidebars; a background color
+        // would paint over it.
+        ClearValue(FlyoutBackgroundColorProperty);
 
         foreach (var section in Items.SelectMany(item => item.Items))
         {

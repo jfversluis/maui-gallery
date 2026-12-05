@@ -82,7 +82,9 @@ pages that work differently on one of them say what's missing and why.
   `<Switch />` is an `NSSwitch` and menus are real `NSMenu`s, where the Mac Catalyst version uses the iPad's UIKit
   controls. The backend is in preview: pages that it doesn't fully support say what's missing, and the HybridWebView
   and Map pages explain why they can't run there yet. The sidebar is AppKit's own source list with the main sections,
-  because the backend can't show the gallery's sidebar (with its search box and categories) yet.
+  because the backend can't show the gallery's sidebar (with its search box and categories) yet. The app works around
+  the backend's rendering bugs in `src/MauiGallery.MacOS/Platforms/MacOS`, each marked `TODO(maui-bug)`, so the pages
+  look as they do on the other platforms.
 
 ## Build and run from source
 

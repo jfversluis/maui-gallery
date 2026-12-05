@@ -27,6 +27,7 @@ public sealed partial class HandlerCustomizationPage : SamplePage
     private static string TintTarget =>
         DeviceInfo.Platform == DevicePlatform.Android ? "EditText.BackgroundTintList and TextCursorDrawable"
         : DeviceInfo.Platform == DevicePlatform.WinUI ? "TextBox.SelectionHighlightColor"
+        : DeviceInfo.Platform == DevicePlatform.macOS ? "the field editor's InsertionPointColor and SelectedTextAttributes"
         : "UITextField.TintColor";
 
     private void OnTintChanged(object? sender, ToggledEventArgs e) => ApplyTint();

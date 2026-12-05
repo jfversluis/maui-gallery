@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using AppKit;
+using CoreGraphics;
 using Foundation;
 using Microsoft.Maui.Platforms.MacOS.Handlers;
 
@@ -11,7 +12,8 @@ namespace MauiGallery;
 // TODO(maui-bug): the AppKit backend's WindowHandler (dotnet/maui-labs, platforms/MacOS) never calls
 // IWindow.FrameChanged, so Window.Width and Height stay NaN and Window.SizeChanged never fires. Without it AppShell
 // never swaps the tabs for the sidebar and WindowSizeStates never applies the Compact/Medium/Expanded states (page
-// padding, hero and grid layouts). Remove this once the backend reports the frame itself.
+// padding, hero and grid layouts). Its X and Y mapping also measures from the window's current screen instead of the
+// primary one. Remove this once the backend reports the frame itself and converts positions from the primary screen.
 internal static class WindowFrameTracking
 {
     private static readonly ConditionalWeakTable<NSWindow, Tracker> Trackers = [];
@@ -26,7 +28,28 @@ internal static class WindowFrameTracking
                 Trackers.GetValue(nativeWindow, _ => new Tracker(nativeWindow, window)).Report();
             }
         });
+
+        // The backend measures Y from the top of the window's current screen, so a window dragged onto a screen of
+        // another height would report a vertical jump. .NET MAUI measures from the top of the primary screen.
+        WindowHandler.Mapper.ReplaceMapping<IWindow, WindowHandler>(nameof(IWindow.X), MapPosition);
+        WindowHandler.Mapper.ReplaceMapping<IWindow, WindowHandler>(nameof(IWindow.Y), MapPosition);
         return builder;
+    }
+
+    /// <summary>The height AppKit's bottom-left screen coordinates are flipped against: the primary screen's.</summary>
+    private static nfloat PrimaryScreenHeight(NSWindow nativeWindow) =>
+        (NSScreen.Screens.FirstOrDefault() ?? nativeWindow.Screen ?? NSScreen.MainScreen)?.Frame.Height
+            ?? nativeWindow.Frame.Y + nativeWindow.Frame.Height;
+
+    private static void MapPosition(WindowHandler handler, IWindow window)
+    {
+        if (handler.PlatformView is not { } nativeWindow || double.IsNaN(window.X) || double.IsNaN(window.Y))
+        {
+            return;
+        }
+
+        var frame = nativeWindow.Frame;
+        nativeWindow.SetFrameOrigin(new CGPoint(window.X, PrimaryScreenHeight(nativeWindow) - window.Y - frame.Height));
     }
 
     /// <summary>Follows one native window's moves and resizes until it closes.</summary>
@@ -77,10 +100,8 @@ internal static class WindowFrameTracking
                 return;
             }
 
-            // AppKit puts the origin at the bottom left of the screen, .NET MAUI at the top left. This converts it the
-            // way the backend's MapPosition converts it back, so a position set in .NET MAUI reads back the same.
-            var screenHeight = (_nativeWindow.Screen ?? NSScreen.MainScreen)?.Frame.Height ?? frame.Y + frame.Height;
-            window.FrameChanged(new Rect(frame.X, screenHeight - frame.Y - frame.Height, frame.Width, frame.Height));
+            // AppKit puts the origin at the bottom left of the primary screen, .NET MAUI at its top left.
+            window.FrameChanged(new Rect(frame.X, PrimaryScreenHeight(_nativeWindow) - frame.Y - frame.Height, frame.Width, frame.Height));
         }
 
         private void Stop()
