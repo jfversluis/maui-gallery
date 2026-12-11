@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The gallery on Windows, drawn by Impeller: Platform.Maui.Impeller.Windows makes each window one Win32 window that Impeller draws
+    the whole app into with OpenGL ES on Google's ANGLE (Direct3D 11, WARP when there is no GPU), unlike the Windows build of src/MauiGallery
+    (WinUI controls).
+
+    The pages come from src/MauiGallery.Impeller, shared with the other Impeller heads. This project adds the Win32 host, its
+    Essentials and the app's resources, which go next to the executable, where the host loads them by name.
+    net11.0-windows with no OS version resolves .NET MAUI's portable assemblies rather than the WinUI ones, so there is no
+    Windows App SDK and no packaging: it builds on any OS (EnableWindowsTargeting) and runs as a plain .exe.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <!-- A console in Debug, so the backend's log ("[maui-impeller] Drawing with Impeller OpenGL ES on ANGLE ...") and errors show. -->
+    <OutputType Condition="'$(Configuration)' == 'Debug'">Exe</OutputType>
+    <OutputType Condition="'$(Configuration)' != 'Debug'">WinExe</OutputType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Impeller.Windows</AssemblyName>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>MAUI Gallery Impeller</ApplicationTitle>
+    <ApplicationId>com.jfversluis.mauigallery.impeller</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+  </PropertyGroup>
+
+  <!-- The app's resources, next to the executable, where the host loads them by name (as the other heads). -->
+  <ItemGroup>
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Impeller.Windows" />
+    <PackageReference Include="Platform.Maui.Impeller.Windows.Essentials" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Impeller\MauiGallery.Impeller.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -64,6 +64,13 @@
     <PackageVersion Include="Platform.Maui.Skia.Web.Essentials" Version="$(MauiSkiaVersion)" />
     <PackageVersion Include="Platform.Maui.Skia.MacOS" Version="$(MauiSkiaVersion)" />
     <PackageVersion Include="Platform.Maui.Skia.MacOS.Essentials" Version="$(MauiSkiaVersion)" />
+    <!-- The device heads, src/MauiGallery.Skia.{iOS,Android,Windows,Linux}. iOS and Android keep .NET MAUI's own Essentials. -->
+    <PackageVersion Include="Platform.Maui.Skia.iOS" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Android" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Windows" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Windows.Essentials" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Linux" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Linux.Essentials" Version="$(MauiSkiaVersion)" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -82,6 +89,13 @@
     <PackageVersion Include="Platform.Maui.Impeller.Web.Essentials" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.MacOS" Version="$(MauiImpellerVersion)" />
     <PackageVersion Include="Platform.Maui.Impeller.MacOS.Essentials" Version="$(MauiImpellerVersion)" />
+    <!-- The device heads, src/MauiGallery.Impeller.{iOS,Android,Windows,Linux}. iOS and Android keep .NET MAUI's own Essentials. -->
+    <PackageVersion Include="Platform.Maui.Impeller.iOS" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Android" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Windows" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Windows.Essentials" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Linux" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Linux.Essentials" Version="$(MauiImpellerVersion)" />
   </ItemGroup>
 
   <ItemGroup Label="Debug-only tooling">

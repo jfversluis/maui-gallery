@@ -5,9 +5,11 @@ namespace MauiGallery;
 /// <summary>
 /// What differs on the pages of the Impeller-drawn versions, and why. The page header shows the note above the samples.
 /// Most notes describe what the Impeller backend (Platform.Maui.Impeller) doesn't implement yet; remove them as it does.
-/// Each head passes the notes for its host, which take precedence over the ones every Impeller head shares.
+/// Each head passes the notes for its host, which take precedence over the ones every Impeller head shares, and can leave
+/// out shared notes that don't apply to it (the iOS and Android heads run on the platform's own Essentials, for one).
 /// </summary>
-public sealed class ImpellerPlatformNotes(IReadOnlyDictionary<string, PlatformNote> hostNotes) : IPlatformNotes
+public sealed class ImpellerPlatformNotes(
+    IReadOnlyDictionary<string, PlatformNote> hostNotes, IReadOnlySet<string>? sharedNotesLeftOut = null) : IPlatformNotes
 {
     public const string Backend = "The Impeller backend (Platform.Maui.Impeller)";
 
@@ -38,5 +40,6 @@ public sealed class ImpellerPlatformNotes(IReadOnlyDictionary<string, PlatformNo
             + "ignores the others'."),
     };
 
-    public PlatformNote? Find(string itemId) => hostNotes.GetValueOrDefault(itemId) ?? SharedNotes.GetValueOrDefault(itemId);
+    public PlatformNote? Find(string itemId) => hostNotes.GetValueOrDefault(itemId)
+        ?? (sharedNotesLeftOut?.Contains(itemId) == true ? null : SharedNotes.GetValueOrDefault(itemId));
 }

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The gallery on Windows, drawn by Skia: Platform.Maui.Skia.Windows makes each window one Win32 window that Skia draws
+    the whole app into with Direct3D 12 (falling back to OpenGL, then the CPU), unlike the Windows build of src/MauiGallery
+    (WinUI controls).
+
+    The pages come from src/MauiGallery.Skia, shared with the other Skia heads. This project adds the Win32 host, its
+    Essentials and the app's resources, which go next to the executable, where the host loads them by name.
+    net11.0-windows with no OS version resolves .NET MAUI's portable assemblies rather than the WinUI ones, so there is no
+    Windows App SDK and no packaging: it builds on any OS (EnableWindowsTargeting) and runs as a plain .exe.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <!-- A console in Debug, so the backend's log ("[maui-skia] Drawing with Direct3D12.") and errors show. -->
+    <OutputType Condition="'$(Configuration)' == 'Debug'">Exe</OutputType>
+    <OutputType Condition="'$(Configuration)' != 'Debug'">WinExe</OutputType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Skia.Windows</AssemblyName>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>MAUI Gallery Skia</ApplicationTitle>
+    <ApplicationId>com.jfversluis.mauigallery.skia</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+  </PropertyGroup>
+
+  <!-- The app's resources, next to the executable, where the host loads them by name (as the other heads). -->
+  <ItemGroup>
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Skia.Windows" />
+    <PackageReference Include="Platform.Maui.Skia.Windows.Essentials" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Skia\MauiGallery.Skia.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The gallery on Linux, drawn by Skia: Platform.Maui.Skia.Linux makes each window one GTK 4 window with a GtkGLArea that
+    Skia draws the whole app into with OpenGL (ES), unlike src/MauiGallery.Linux (GTK 4 widgets, dotnet/maui-labs).
+
+    The pages come from src/MauiGallery.Skia, shared with the other Skia heads. This project adds the GTK host, its
+    Essentials and the app's resources, which go next to the executable, where the host loads them by name.
+    It needs GTK 4.14 or later and an OpenGL (ES) driver at run time (Mesa's llvmpipe works without a GPU), and builds
+    on any OS.
+  -->
+
+  <PropertyGroup>
+    <!-- Plain net11.0: there is no Linux target framework. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Skia.Linux</AssemblyName>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>MAUI Gallery Skia</ApplicationTitle>
+    <!-- Its own application id, so GTK doesn't mix its windows with the GTK gallery's. -->
+    <ApplicationId>com.jfversluis.mauigallery.skia</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+  </PropertyGroup>
+
+  <!-- The app's resources, next to the executable, where the host loads them by name (as the other heads). -->
+  <ItemGroup>
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Skia.Linux" />
+    <PackageReference Include="Platform.Maui.Skia.Linux.Essentials" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Skia\MauiGallery.Skia.csproj" />
+  </ItemGroup>
+
+</Project>

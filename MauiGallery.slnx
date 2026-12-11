@@ -3,13 +3,21 @@
     <Project Path="src/MauiGallery/MauiGallery.csproj" />
     <Project Path="src/MauiGallery.Core/MauiGallery.Core.csproj" />
     <Project Path="src/MauiGallery.Impeller/MauiGallery.Impeller.csproj" />
+    <Project Path="src/MauiGallery.Impeller.Android/MauiGallery.Impeller.Android.csproj" />
+    <Project Path="src/MauiGallery.Impeller.iOS/MauiGallery.Impeller.iOS.csproj" />
+    <Project Path="src/MauiGallery.Impeller.Linux/MauiGallery.Impeller.Linux.csproj" />
     <Project Path="src/MauiGallery.Impeller.MacOS/MauiGallery.Impeller.MacOS.csproj" />
     <Project Path="src/MauiGallery.Impeller.Web/MauiGallery.Impeller.Web.csproj" />
+    <Project Path="src/MauiGallery.Impeller.Windows/MauiGallery.Impeller.Windows.csproj" />
     <Project Path="src/MauiGallery.Linux/MauiGallery.Linux.csproj" />
     <Project Path="src/MauiGallery.MacOS/MauiGallery.MacOS.csproj" />
     <Project Path="src/MauiGallery.Skia/MauiGallery.Skia.csproj" />
+    <Project Path="src/MauiGallery.Skia.Android/MauiGallery.Skia.Android.csproj" />
+    <Project Path="src/MauiGallery.Skia.iOS/MauiGallery.Skia.iOS.csproj" />
+    <Project Path="src/MauiGallery.Skia.Linux/MauiGallery.Skia.Linux.csproj" />
     <Project Path="src/MauiGallery.Skia.MacOS/MauiGallery.Skia.MacOS.csproj" />
     <Project Path="src/MauiGallery.Skia.Web/MauiGallery.Skia.Web.csproj" />
+    <Project Path="src/MauiGallery.Skia.Windows/MauiGallery.Skia.Windows.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MauiGallery.Core.Tests/MauiGallery.Core.Tests.csproj" />
