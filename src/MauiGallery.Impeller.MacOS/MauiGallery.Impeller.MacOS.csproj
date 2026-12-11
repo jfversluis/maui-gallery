@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The gallery on the Mac, drawn by Flutter's Impeller: Platform.Maui.Impeller.MacOS makes each window one NSWindow with
+    an MTKView whose drawables Impeller draws the whole app into, as src/MauiGallery.Skia.MacOS does with Skia.
+    Impeller itself (libimpeller.dylib) comes from the Platform.Maui.Impeller.Native.macOS package.
+
+    The pages come from src/MauiGallery.Impeller, shared with the Impeller browser head. This project adds the AppKit host,
+    its Essentials and the app's resources, which go into the bundle's Resources folder, where the host loads them by name.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-macos</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Impeller.MacOS</AssemblyName>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>.NET MAUI Gallery (Impeller)</ApplicationTitle>
+    <!-- The bundle's folder is named after ApplicationTitle; a leading dot would hide it in Finder (see MauiGallery.csproj). -->
+    <_AppBundleName>MAUI Gallery Impeller</_AppBundleName>
+    <!-- Its own bundle identifier, so its preferences and Launch Services entry don't mix with the other Mac heads'. -->
+    <ApplicationId>com.jfversluis.mauigallery.impeller</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion Condition="'$(ApplicationVersion)' == ''">1</ApplicationVersion>
+    <AppBundleManifest>Info.plist</AppBundleManifest>
+  </PropertyGroup>
+
+  <!-- The app's resources, in the bundle's Resources folder, where the host loads them by name (as the other heads). -->
+  <ItemGroup>
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Impeller.MacOS" />
+    <PackageReference Include="Platform.Maui.Impeller.MacOS.Essentials" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Impeller\MauiGallery.Impeller.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,62 @@
+using CommunityToolkit.Mvvm.Messaging;
+using IconFont.Maui.FluentIcons;
+using MauiGallery.DesignSystem.Components;
+using MauiGallery.Features.Catalog;
+using MauiGallery.Features.Media;
+using MauiGallery.Features.NativePower;
+using MauiGallery.Features.PlatformApis;
+using MauiGallery.Services;
+using Microsoft.Maui.Foldable;
+using Microsoft.Maui.Platform.Skia.Maps;
+
+namespace MauiGallery;
+
+/// <summary>
+/// The Skia heads' startup: the app's MauiProgram, minus the host. Each head calls its backend's
+/// <c>UseMauiAppSkia...</c> (instead of <c>UseMauiApp</c>) and its Essentials, then <see cref="ConfigureGallery"/>.
+/// </summary>
+public static class MauiProgram
+{
+    /// <summary>
+    /// Creates the app. The Skia hosts take a factory rather than a type, so the app's services are passed here, as
+    /// <c>UseMauiApp&lt;App&gt;</c> would resolve them.
+    /// </summary>
+    public static App CreateApp(IServiceProvider services) =>
+        new(services.GetRequiredService<IThemeService>(), services.GetRequiredService<GalleryWindowFactory>());
+
+    public static MauiAppBuilder ConfigureGallery(this MauiAppBuilder builder, IPlatformNotes notes)
+    {
+        PageLoadTrace.BeginStartup();
+        builder
+            // The Map, drawn by Skia from OpenStreetMap tiles: no key needed.
+            .UseMauiMapsSkia()
+            .UseFluentIcons()
+            .UseFoldable()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("Inter-Regular.ttf", "Inter");
+                fonts.AddFont("Inter-Medium.ttf", "InterMedium");
+                fonts.AddFont("Inter-SemiBold.ttf", "InterSemiBold");
+                fonts.AddFont("Inter-Bold.ttf", "InterBold");
+                fonts.AddFont("CascadiaCode-Regular.ttf", "CascadiaCode");
+            })
+            .ConfigureMauiHandlers(_ => BorderlessEntry.Register())
+            .ConfigureBorderlessEntry()
+            .UseNativePowerSamples()
+            .UsePlatformApisCoreSamples()
+            .UsePlatformApisDeviceSamples()
+            .UseMediaSamples();
+
+        // Preferences, Browser, Clipboard, AppInfo and DeviceInfo come from the head's Essentials (UseSkiaWebEssentials,
+        // UseSkiaMacOSEssentials), which .NET MAUI connects to the static facades when the app is built. So only the
+        // messenger and the head's page notes are registered here; GalleryServices registers the rest.
+        var catalog = new GalleryCatalog();
+        builder.Services
+            .AddSingleton<IMessenger>(WeakReferenceMessenger.Default)
+            .AddSingleton(notes)
+            .AddAppServices(catalog)
+            .AddShell()
+            .AddPages(catalog);
+        return builder;
+    }
+}

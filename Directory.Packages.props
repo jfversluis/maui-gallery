@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.8.0-beta3</MauiWebVersion>
+    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.8.1-beta</MauiWebVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Web">
@@ -47,6 +47,41 @@
     <PackageVersion Include="Microsoft.Maui.Platforms.MacOS" Version="$(MauiMacOSVersion)" />
     <PackageVersion Include="Microsoft.Maui.Platforms.MacOS.Essentials" Version="$(MauiMacOSVersion)" />
     <PackageVersion Include="Microsoft.Maui.Platforms.MacOS.BlazorWebView" Version="$(MauiMacOSVersion)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <MauiSkiaVersion Condition="'$(MauiSkiaVersion)' == ''">0.2.2-beta</MauiSkiaVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="Skia">
+    <!--
+      The Skia-drawn heads, src/MauiGallery.Skia.Web (browser, WebGPU) and src/MauiGallery.Skia.MacOS (AppKit, Metal):
+      https://shinylib.net/mauiplatforms/skia/ (source: https://github.com/shinyorg/mauiplatforms).
+    -->
+    <PackageVersion Include="Platform.Maui.Skia" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Maps" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Web" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.Web.Essentials" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.MacOS" Version="$(MauiSkiaVersion)" />
+    <PackageVersion Include="Platform.Maui.Skia.MacOS.Essentials" Version="$(MauiSkiaVersion)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <MauiImpellerVersion Condition="'$(MauiImpellerVersion)' == ''">0.2.0-beta</MauiImpellerVersion>
+  </PropertyGroup>
+
+  <ItemGroup Label="Impeller">
+    <!--
+      The Impeller-drawn heads, src/MauiGallery.Impeller.Web (browser, WebGL2) and src/MauiGallery.Impeller.MacOS (AppKit, Metal):
+      Flutter's Impeller renderer draws the whole UI, https://github.com/shinyorg/mauiplatforms/tree/main/docs/impeller.
+      Each host package brings Impeller itself (Platform.Maui.Impeller.Native.*).
+    -->
+    <PackageVersion Include="Platform.Maui.Impeller" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Maps" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Web" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.Web.Essentials" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.MacOS" Version="$(MauiImpellerVersion)" />
+    <PackageVersion Include="Platform.Maui.Impeller.MacOS.Essentials" Version="$(MauiImpellerVersion)" />
   </ItemGroup>
 
   <ItemGroup Label="Debug-only tooling">

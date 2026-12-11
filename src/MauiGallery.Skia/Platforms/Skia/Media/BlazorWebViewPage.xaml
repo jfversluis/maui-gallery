@@ -1,0 +1,22 @@
+<SamplePage x:Class="MauiGallery.Features.Media.BlazorWebViewPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <ControlPageHeader />
+
+            <!-- Gallery chrome, not a sample: the Skia backend has no BlazorWebView handler yet. -->
+            <Border Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Not available on the Skia backend yet" Style="{StaticResource TextBodyStrong}" />
+                    <Label Style="{StaticResource TextBodySecondary}"
+                           Text="BlazorWebView hosts Razor components in a web view. The Skia backend shows WebView and HybridWebView (a web view placed over the drawn window), but it has no BlazorWebView handler yet. Install the gallery on iOS, Android, Mac or Windows to try this sample." />
+                    <Button Text="BlazorWebView documentation"
+                            Style="{StaticResource LinkButton}"
+                            HorizontalOptions="Start"
+                            Clicked="OnDocsClicked"
+                            AutomationId="blazor-web-docs" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>

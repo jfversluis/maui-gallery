@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The gallery on the Mac, drawn by Skia: Platform.Maui.Skia.MacOS makes each window one NSWindow with a Metal surface
+    that Skia draws the whole app into, unlike src/MauiGallery.MacOS (AppKit controls, dotnet/maui-labs) and the Mac
+    Catalyst build of src/MauiGallery (UIKit controls).
+
+    The pages come from src/MauiGallery.Skia, shared with the Skia browser head. This project adds the AppKit host, its
+    Essentials and the app's resources, which go into the bundle's Resources folder, where the host loads them by name.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-macos</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Skia.MacOS</AssemblyName>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>.NET MAUI Gallery (Skia)</ApplicationTitle>
+    <!-- The bundle's folder is named after ApplicationTitle; a leading dot would hide it in Finder (see MauiGallery.csproj). -->
+    <_AppBundleName>MAUI Gallery Skia</_AppBundleName>
+    <!-- Its own bundle identifier, so its preferences and Launch Services entry don't mix with the other Mac heads'. -->
+    <ApplicationId>com.jfversluis.mauigallery.skia</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion Condition="'$(ApplicationVersion)' == ''">1</ApplicationVersion>
+    <AppBundleManifest>Info.plist</AppBundleManifest>
+  </PropertyGroup>
+
+  <!-- The app's resources, in the bundle's Resources folder, where the host loads them by name (as the other heads). -->
+  <ItemGroup>
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Skia.MacOS" />
+    <PackageReference Include="Platform.Maui.Skia.MacOS.Essentials" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Skia\MauiGallery.Skia.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!--
+    The gallery in the browser, drawn by Skia: Platform.Maui.Skia.Web draws the whole app into one <canvas> with Skia
+    Graphite on WebGPU (falling back to WebGL2, then the CPU), unlike the net11.0-browser target of src/MauiGallery,
+    where every control is an HTML element (Platform.Maui.Web). Needs the wasm-tools workload: Skia's native code is
+    linked into dotnet.native.wasm.
+
+    The pages come from src/MauiGallery.Skia, shared with the Skia macOS head. This project adds the browser host, its
+    Essentials, the web root (wwwroot/index.html) and the app's resources, which the host serves from the site root.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-browser</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Skia.Web</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>.NET MAUI Gallery</ApplicationTitle>
+    <ApplicationId>com.jfversluis.mauigallery</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <!-- Keep full exception messages in trimmed builds. -->
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <!--
+      AOT-compiled on publish. Platform.Maui.Skia.Web keeps SkiaSharp.dll and HarfBuzzSharp.dll interpreted (.NET 11's
+      Mono AOT compiler crashes on them) and AOT-compiles everything else.
+    -->
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <!--
+      IL2026: with no target platform at compile time, the XAML source generator emits the runtime OnPlatformExtension
+      and OnIdiomExtension (src/MauiGallery.Skia), and the app's pages use compiled bindings that the trimmer can't see.
+    -->
+    <NoWarn>$(NoWarn);IL2026</NoWarn>
+  </PropertyGroup>
+
+  <!-- The pages use XAML that .NET MAUI resolves at runtime ({OnPlatform}, {OnIdiom}): keep their members. -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="MauiGallery.Skia" />
+  </ItemGroup>
+
+  <!-- The app's resources, served from the site root, where the backend loads them by name (as the other heads). -->
+  <ItemGroup>
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    <MauiIcon Include="..\MauiGallery\Resources\AppIcon\appicon.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Skia.Web" />
+    <PackageReference Include="Platform.Maui.Skia.Web.Essentials" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Skia\MauiGallery.Skia.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!--
+    The gallery in the browser, drawn by Flutter's Impeller: Platform.Maui.Impeller.Web draws the whole app into one
+    <canvas> with Impeller on WebGL2, as src/MauiGallery.Skia.Web does with Skia. Needs the wasm-tools workload:
+    Impeller (libimpeller.a, from the Platform.Maui.Impeller.Native.Web package) is linked into dotnet.native.wasm.
+
+    The pages come from src/MauiGallery.Impeller, shared with the Impeller macOS head. This project adds the browser host,
+    its Essentials, the web root (wwwroot/index.html) and the app's resources, which the host serves from the site root.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-browser</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Impeller.Web</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>.NET MAUI Gallery</ApplicationTitle>
+    <ApplicationId>com.jfversluis.mauigallery</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <!-- Keep full exception messages in trimmed builds. -->
+    <UseSystemResourceKeys>false</UseSystemResourceKeys>
+    <!--
+      AOT-compiled on publish. Platform.Maui.Impeller.Web keeps HarfBuzzSharp.dll interpreted (.NET 11's Mono AOT
+      compiler crashes on it) and AOT-compiles everything else.
+    -->
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <!--
+      IL2026: with no target platform at compile time, the XAML source generator emits the runtime OnPlatformExtension
+      and OnIdiomExtension (src/MauiGallery.Impeller), and the app's pages use compiled bindings that the trimmer can't see.
+    -->
+    <NoWarn>$(NoWarn);IL2026</NoWarn>
+  </PropertyGroup>
+
+  <!-- The pages use XAML that .NET MAUI resolves at runtime ({OnPlatform}, {OnIdiom}): keep their members. -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="MauiGallery.Impeller" />
+  </ItemGroup>
+
+  <!-- The app's resources, served from the site root, where the backend loads them by name (as the other heads). -->
+  <ItemGroup>
+    <MauiImage Include="..\MauiGallery\Resources\Images\*" />
+    <MauiFont Include="..\MauiGallery\Resources\Fonts\*" />
+    <MauiAsset Include="..\MauiGallery\Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    <MauiIcon Include="..\MauiGallery\Resources\AppIcon\appicon.svg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Impeller.Web" />
+    <PackageReference Include="Platform.Maui.Impeller.Web.Essentials" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Impeller\MauiGallery.Impeller.csproj" />
+  </ItemGroup>
+
+</Project>
