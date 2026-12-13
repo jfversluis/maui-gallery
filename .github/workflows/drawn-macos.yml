@@ -1,0 +1,62 @@
+name: Drawn heads (macOS)
+
+# Builds the drawn Mac versions of the gallery: src/MauiGallery.Skia.MacOS (Platform.Maui.Skia,
+# https://shinylib.net/mauiplatforms/skia/) and src/MauiGallery.Impeller.MacOS (Platform.Maui.Impeller,
+# https://github.com/shinyorg/mauiplatforms/tree/main/docs/impeller). This workflow only builds; web.yml builds and
+# deploys their web versions.
+# Skip documentation and agent-only changes, but always build when app resources change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drawn-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  XCODE_VERSION: '27.2'
+
+jobs:
+  macos:
+    name: Build ${{ matrix.project }}
+    # .NET 11 for macOS requires Xcode 27.2, available on the xcode-27 image.
+    runs-on: xcode-27
+    strategy:
+      matrix:
+        project: [MauiGallery.Skia.MacOS, MauiGallery.Impeller.MacOS]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_${{ env.XCODE_VERSION }}.app
+      - run: dotnet workload install maui macos
+      - run: dotnet build src/${{ matrix.project }} -f net11.0-macos --configuration Release

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The gallery on Android, drawn by Skia: Platform.Maui.Skia.Android gives the activity one SurfaceView that Skia draws
+    the whole app into with OpenGL ES, unlike the Android build of src/MauiGallery (Android views).
+
+    The pages come from src/MauiGallery.Skia, shared with the other Skia heads. This project adds the Android host and the
+    app's resources. Essentials are .NET MAUI's own Android ones: they don't depend on MAUI's handlers, so the host keeps
+    them.
+
+    No UseMaui: .NET MAUI's packages come in through the library and the host, and the host's build targets swap their
+    Android assemblies (written for the Android view handlers) for the portable ones the drawn backend runs.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net11.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <!-- The host's minimum (the native gallery runs on 24). -->
+    <SupportedOSPlatformVersion>26.0</SupportedOSPlatformVersion>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Skia.Android</AssemblyName>
+    <IsPackable>false</IsPackable>
+
+    <ApplicationTitle>MAUI Gallery Skia</ApplicationTitle>
+    <!-- Its own application id, so it installs next to the native Android gallery. -->
+    <ApplicationId>com.jfversluis.mauigallery.skia</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <ApplicationVersion Condition="'$(ApplicationVersion)' == ''">1</ApplicationVersion>
+  </PropertyGroup>
+
+  <!--
+    The app's resources as Android assets, where the host loads them by name: fonts by file name (ConfigureFonts),
+    images by name (the SVGs themselves: the backend draws them, so nothing is resized) and raw assets by their path
+    (FileSystem.OpenAppPackageFileAsync).
+  -->
+  <ItemGroup>
+    <AndroidAsset Include="..\MauiGallery\Resources\Fonts\*" Link="Assets\%(Filename)%(Extension)" />
+    <AndroidAsset Include="..\MauiGallery\Resources\Images\*" Link="Assets\%(Filename)%(Extension)" />
+    <AndroidAsset Include="..\MauiGallery\Resources\Raw\**" Link="Assets\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- The icon and the splash screen, as in the native gallery: MAUI's Resizetizer makes them. -->
+  <ItemGroup>
+    <MauiIcon Include="..\MauiGallery\Resources\AppIcon\appicon.svg" ForegroundFile="..\MauiGallery\Resources\AppIcon\appiconfg.svg" Color="#4F46E5" />
+    <MauiSplashScreen Include="..\MauiGallery\Resources\Splash\splash.svg" Color="#F6F5FA" DarkColor="#0E0C13" BaseSize="128,128" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Skia.Android" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Skia\MauiGallery.Skia.csproj" />
+  </ItemGroup>
+
+</Project>

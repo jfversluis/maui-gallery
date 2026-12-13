@@ -58,6 +58,10 @@ versions run the same pages [in a web browser, on Linux and on native macOS](#pr
 | Web browsers (preview) | Current Chrome, Edge, Firefox and Safari |
 | Linux (preview) | GTK 4.14 or later; WebKitGTK 6.0 for WebView and BlazorWebView |
 | macOS, native AppKit (preview) | macOS 14 Sonoma |
+| Skia-drawn: web browsers and macOS (preview) | Chrome or Edge with WebGPU (WebGL2 elsewhere); macOS 14 Sonoma |
+| Impeller-drawn: web browsers and macOS (preview) | Browsers with WebGL2; macOS 14 Sonoma |
+| Skia-drawn: iOS, Android, Windows and Linux (preview) | iOS 15; Android 8.0 (API 26); Windows 10; GTK 4.14 or later with OpenGL (ES) |
+| Impeller-drawn: iOS, Android, Windows and Linux (preview) | iOS 15; Android 8.0 (API 26); Windows 10; GTK 4.14 or later with OpenGL ES |
 
 ### Preview platforms
 
@@ -70,7 +74,10 @@ pages that work differently on one of them say what's missing and why.
   (a `<Switch />` is an `<input type="checkbox" role="switch">`). BlazorWebView needs a native web view, and the
   Permissions and File picker samples use APIs that .NET MAUI's platform-neutral build doesn't implement yet, so those
   pages explain that instead. Each push to `main` publishes it to
-  [GitHub Pages](https://gallery.dotnetmaui.com). Link previews reuse the README hero, published as
+  [GitHub Pages](https://gallery.dotnetmaui.com), with the Skia-drawn web version under
+  [`/skia/`](https://gallery.dotnetmaui.com/skia/) and the Impeller-drawn one under
+  [`/impeller/`](https://gallery.dotnetmaui.com/impeller/); the "Rendered with" switch at the top of each page moves
+  between the three. Link previews reuse the README hero, published as
   `social-preview.png`; their Open Graph and Twitter/X metadata lives in
   `src/MauiGallery/Platforms/Browser/wwwroot/index.html`.
 - **Linux** (`src/MauiGallery.Linux`): the pages run on GTK4 through the
@@ -81,10 +88,27 @@ pages that work differently on one of them say what's missing and why.
   [.NET MAUI macOS backend](https://github.com/dotnet/maui-labs/tree/main/platforms/MacOS) from .NET MAUI Labs. A
   `<Switch />` is an `NSSwitch` and menus are real `NSMenu`s, where the Mac Catalyst version uses the iPad's UIKit
   controls. The backend is in preview: pages that it doesn't fully support say what's missing, and the HybridWebView
-  and Map pages explain why they can't run there yet. The sidebar is AppKit's own source list with the main sections,
-  because the backend can't show the gallery's sidebar (with its search box and categories) yet. The app works around
-  the backend's rendering bugs in `src/MauiGallery.MacOS/Platforms/MacOS`, each marked `TODO(maui-bug)`, so the pages
-  look as they do on the other platforms.
+  and Map pages explain why they can't run there yet. The sidebar is AppKit's own source list with the main sections.
+- **Skia-drawn, web and macOS** (`src/MauiGallery.Skia.Web`, `src/MauiGallery.Skia.MacOS`): the pages run on the
+  community [Platform.Maui.Skia](https://shinylib.net/mauiplatforms/skia/) backend, which draws the whole UI itself
+  instead of using native controls: each window is one GPU surface (WebGPU in the browser, falling back to WebGL2, and
+  Metal on macOS), so a `<Switch />` looks the same everywhere. Both heads reference `src/MauiGallery.Skia`, which
+  links the shared pages and holds the few platform-specific pieces (native views, the native calendar). BlazorWebView
+  has no Skia handler yet, so that page explains it.
+- **Impeller-drawn, web and macOS** (`src/MauiGallery.Impeller.Web`, `src/MauiGallery.Impeller.MacOS`): the same pages
+  drawn by Flutter's Impeller renderer through the community
+  [Platform.Maui.Impeller](https://github.com/shinyorg/mauiplatforms/tree/main/docs/impeller) backend (WebGL2 in the
+  browser, Metal on macOS), set up like the Skia heads around `src/MauiGallery.Impeller`. WebView and HybridWebView work
+  (an iframe over the canvas in the browser) and the Map is drawn from OpenStreetMap tiles; BlazorWebView has no
+  Impeller handler yet, so that page explains it.
+- **Skia- and Impeller-drawn, on devices** (`src/MauiGallery.Skia.iOS`, `.Skia.Android`, `.Skia.Windows`,
+  `.Skia.Linux`, and the same four for `src/MauiGallery.Impeller`): the drawn backends on iPhone and iPad (Metal),
+  Android (OpenGL ES), Windows (Win32: Direct3D 12 for Skia, OpenGL ES on ANGLE for Impeller) and Linux (GTK 4 with
+  OpenGL ES). They're thin heads around the same `src/MauiGallery.Skia` and `src/MauiGallery.Impeller` libraries as
+  the web and macOS versions, and install next to the native gallery (their own app ids). On iOS and Android they keep
+  .NET MAUI's own Essentials. The Windows heads are plain `net11.0-windows` programs (no Windows App SDK) and, like the
+  Linux ones, build on any OS. Neither backend can show web views on Linux yet, nor Impeller on Windows, so those pages
+  say so.
 
 ## Build and run from source
 
@@ -95,6 +119,8 @@ pages that work differently on one of them say what's missing and why.
 - For Android: a JDK (21 recommended) and the Android SDK, plus an emulator or a device.
 - For Windows: a Windows PC.
 - For Linux: GTK 4 and WebKitGTK 6.0, for example `sudo apt install libgtk-4-1 libwebkitgtk-6.0-4` on Ubuntu 24.04.
+  The Skia- and Impeller-drawn Linux versions need GTK 4.14 or later and an OpenGL (ES) driver instead
+  (`sudo apt install libgtk-4-1 libgl1-mesa-dri libegl1`); Mesa's software renderer works without a GPU.
 
 The [.NET MAUI installation guide](https://learn.microsoft.com/dotnet/maui/get-started/installation) walks you through
 each of these. To use an IDE, install [Visual Studio 2026](https://visualstudio.microsoft.com/) on Windows, or
@@ -123,9 +149,28 @@ Linux, run it with `sudo`.
 | Web browser (preview) | macOS, Windows or Linux | `dotnet run --project src/MauiGallery -f net11.0-browser --launch-profile Browser` |
 | Linux, GTK4 (preview) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Linux` |
 | macOS, native AppKit (preview) | macOS | `dotnet run --project src/MauiGallery.MacOS` |
+| macOS, Skia-drawn (preview) | macOS | `dotnet run --project src/MauiGallery.Skia.MacOS` |
+| Web browser, Skia-drawn (preview) | macOS, Windows or Linux | see below |
+| macOS, Impeller-drawn (preview) | macOS | `dotnet run --project src/MauiGallery.Impeller.MacOS` |
+| Web browser, Impeller-drawn (preview) | macOS, Windows or Linux | see below |
+| iOS simulator, Skia- or Impeller-drawn (preview) | macOS | `dotnet run --project src/MauiGallery.Skia.iOS` (or `.Impeller.iOS`) |
+| Android, Skia- or Impeller-drawn (preview) | macOS, Windows or Linux | `dotnet run --project src/MauiGallery.Skia.Android` (or `.Impeller.Android`) |
+| Windows, Skia- or Impeller-drawn (preview) | Windows (builds anywhere) | `dotnet run --project src/MauiGallery.Skia.Windows` (or `.Impeller.Windows`) |
+| Linux, Skia- or Impeller-drawn (preview) | Linux (builds anywhere) | `dotnet run --project src/MauiGallery.Skia.Linux` (or `.Impeller.Linux`) |
 
 Before running the native AppKit version, also run `dotnet workload restore src/MauiGallery.MacOS` to install its
 `macos` workload. Use `sudo` if .NET is installed system-wide, as in step 2.
+
+The Skia- and Impeller-drawn web versions need the `wasm-tools` workload (their renderers link into
+`dotnet.native.wasm`). Publish one and serve the folder with any static file server:
+
+```bash
+dotnet publish src/MauiGallery.Skia.Web -c Release -o publish-skia        # or src/MauiGallery.Impeller.Web
+cd publish-skia/wwwroot && python3 -m http.server 8080
+```
+
+To try the renderer switch locally, put the three builds in one folder as `.github/workflows/web.yml` does: the
+`net11.0-browser` publish of `src/MauiGallery` at the root, and the Skia and Impeller builds in `skia/` and `impeller/`.
 
 If more than one simulator, emulator or device is available, `dotnet run` asks which one to use. Add `--list-devices`
 to see them, or `--device <id>` to pick one. Running on a physical iPhone or iPad also needs an Apple developer account

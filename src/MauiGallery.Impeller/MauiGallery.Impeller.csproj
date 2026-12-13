@@ -1,0 +1,77 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The gallery drawn by Flutter's Impeller renderer, through Platform.Maui.Impeller
+    (https://github.com/shinyorg/mauiplatforms/tree/main/docs/impeller): every control is drawn by the backend into one
+    GPU surface per window, in the browser (src/MauiGallery.Impeller.Web, WebGL2) and on the Mac
+    (src/MauiGallery.Impeller.MacOS, Metal). The Impeller backend began as a copy of the Skia backend and has its own
+    drawing layer: an Impeller app ships no SkiaSharp.
+
+    Set up like src/MauiGallery.Skia: this library links the app's XAML and C# from ../MauiGallery and both Impeller
+    heads reference it. It targets plain net11.0, like the backend's core.
+
+    Left out and replaced in Platforms/Impeller: the BlazorWebView sample (no BlazorWebView handler on this backend yet), and
+    the code that each platform implements for itself (the native views samples' handlers and the OS info).
+  -->
+
+  <PropertyGroup>
+    <!-- net11.0 for the Mac head; net11.0-browser for the browser head, which needs a different File picker page (below). -->
+    <TargetFrameworks>net11.0;net11.0-browser</TargetFrameworks>
+    <RootNamespace>MauiGallery</RootNamespace>
+    <AssemblyName>MauiGallery.Impeller</AssemblyName>
+    <IsPackable>false</IsPackable>
+
+    <MauiXamlInflator>SourceGen</MauiXamlInflator>
+    <MauiStrictXamlCompilation>true</MauiStrictXamlCompilation>
+    <!-- The heads list the app's resources (fonts, images, raw assets); a library has none of its own. -->
+    <EnableDefaultMauiResourceItems>false</EnableDefaultMauiResourceItems>
+    <!-- The app's .css files are web content (HybridWebView, BlazorWebView), not .NET MAUI style sheets. -->
+    <EnableDefaultCssItems>false</EnableDefaultCssItems>
+
+    <!--
+      Warnings the shared code raises only here:
+      - IL2026: with no target platform at compile time, the XAML source generator emits the runtime
+        OnPlatformExtension and OnIdiomExtension instead of resolving them.
+      - IDE0005: usings that only the native #if branches need.
+    -->
+    <NoWarn>$(NoWarn);IL2026;IDE0005</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <_ImpellerExcluded>..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\BlazorWebView\**</_ImpellerExcluded>
+    <!-- Replaced by Platforms/Impeller: each platform implements these itself. -->
+    <_ImpellerReplaced>..\MauiGallery\MauiProgram.cs;..\MauiGallery\Features\Media\MediaSamples.cs;..\MauiGallery\Features\NativePower\NativeViews\PlatformViewHost.cs;..\MauiGallery\Features\NativePower\NativeViews\NativeViewsPage.xaml.cs</_ImpellerReplaced>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\MauiGallery\**\*.cs" Exclude="$(_ImpellerExcluded);$(_ImpellerReplaced)" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <MauiXaml Include="..\MauiGallery\**\*.xaml" Exclude="$(_ImpellerExcluded)" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\MauiGallery\Features\**\*.xaml.txt;..\MauiGallery\Features\**\*.cs.txt"
+                      LogicalName="%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="..\MauiGallery\Features\Media\Image\Assets\night_sky.png"
+                      LogicalName="MauiGallery.Images.night_sky.png" />
+  </ItemGroup>
+
+  <!-- The browser build takes the browser head's File picker page, as src/MauiGallery.Skia does (see there). -->
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'browser'">
+    <Compile Remove="..\MauiGallery\Features\PlatformApis\FilePicker\FilePickerPage.xaml.cs" />
+    <MauiXaml Remove="..\MauiGallery\Features\PlatformApis\FilePicker\FilePickerPage.xaml" />
+    <Compile Include="..\MauiGallery\Platforms\Browser\PlatformApis\FilePickerPage.xaml.cs" Link="Platforms\Browser\PlatformApis\FilePickerPage.xaml.cs" />
+    <MauiXaml Include="..\MauiGallery\Platforms\Browser\PlatformApis\FilePickerPage.xaml" Link="Platforms\Browser\PlatformApis\FilePickerPage.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+    <PackageReference Include="Microsoft.Maui.Controls.Maps" />
+    <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="IconFont.Maui.FluentIcons" />
+    <!-- The drawn handlers (the native views samples derive from them) and the Map drawn from OpenStreetMap tiles. -->
+    <PackageReference Include="Platform.Maui.Impeller" />
+    <PackageReference Include="Platform.Maui.Impeller.Maps" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MauiGallery.Core\MauiGallery.Core.csproj" />
+  </ItemGroup>
+
+</Project>

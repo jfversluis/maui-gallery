@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>.NET MAUI Gallery</title>
+    <meta name="description" content="Explore every .NET MAUI control, API and pattern, drawn by Flutter's Impeller on WebGL2, running in your browser on WebAssembly." />
+    <link rel="icon" href="favicon.svg" />
+    <style>
+        /* The gallery's background (ColorBackground), while .NET loads; then the app draws the whole page in a canvas. */
+        html, body { margin: 0; height: 100%; background: #F6F5FA; }
+        @media (prefers-color-scheme: dark) { html, body { background: #0E0C13; } }
+        #maui-loading { position: fixed; inset: 0; display: grid; place-items: center; font: 15px system-ui, sans-serif; color: #6B6878; }
+        /* The renderer switch, the same in each web build (src/MauiGallery's Platforms/Browser/wwwroot, src/MauiGallery.Skia.Web
+           and src/MauiGallery.Impeller.Web): the same gallery as HTML elements, drawn by Skia and drawn by Impeller. */
+        #backend-switch {
+            position: fixed; top: 10px; right: 10px; z-index: 2147483000; display: flex; align-items: stretch; gap: 8px;
+            font: 600 13px/1.15 system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        #backend-switch .renderers {
+            display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 14px;
+            background: rgba(27, 21, 48, .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 6px 24px rgba(27, 21, 48, .35), 0 0 0 1px rgba(155, 135, 255, .5);
+            animation: switch-glow 1.6s ease-out 2;
+        }
+        #backend-switch .label {
+            padding: 0 8px; color: #A39DBB; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        }
+        #backend-switch .renderers > a, #backend-switch .renderers > span:not(.label) {
+            display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 12px; border-radius: 10px;
+            color: #EEEAFB; text-decoration: none; white-space: nowrap;
+        }
+        #backend-switch .renderers > a:hover { background: rgba(255, 255, 255, .14); }
+        #backend-switch small { font-size: 10px; font-weight: 500; opacity: .72; }
+        #backend-switch .renderers > span[aria-current="page"] { background: #9B87FF; color: #120F1E; }
+        @keyframes switch-glow {
+            0% { box-shadow: 0 6px 24px rgba(27, 21, 48, .35), 0 0 0 1px rgba(155, 135, 255, .5); }
+            40% { box-shadow: 0 6px 24px rgba(27, 21, 48, .35), 0 0 0 6px rgba(155, 135, 255, .35); }
+            100% { box-shadow: 0 6px 24px rgba(27, 21, 48, .35), 0 0 0 1px rgba(155, 135, 255, .5); }
+        }
+        @media (prefers-reduced-motion: reduce) { #backend-switch .renderers { animation: none; } }
+        @media (max-width: 720px) {
+            #backend-switch { top: auto; bottom: 10px; right: 50%; transform: translateX(50%); }
+            #backend-switch small, #backend-switch .label { display: none; }
+        }
+    </style>
+    <script type="module" src="./main.js"></script>
+</head>
+<body>
+    <!-- Switches between the builds of the gallery deployed side by side (.github/workflows/web.yml): as HTML elements (Platform.Maui.Web) at the site root; drawn by Skia under skia/; drawn by Impeller (this one) under impeller/. -->
+    <nav id="backend-switch" aria-label="The gallery's renderers">
+        <div class="renderers" role="group" aria-label="The same gallery, rendered with">
+            <span class="label">Rendered with</span>
+            <a href="../" title="The gallery rendered as HTML elements (Platform.Maui.Web)">DOM<small>HTML elements</small></a>
+            <a href="../skia/" title="The gallery drawn by Skia on WebGPU (Platform.Maui.Skia.Web)">Skia<small>WebGPU</small></a>
+            <span aria-current="page" title="The gallery drawn by Flutter's Impeller on WebGL2 (Platform.Maui.Impeller.Web)">Impeller<small>WebGL2</small></span>
+        </div>
+    </nav>
+    <div id="maui-loading">Starting .NET…</div>
+</body>
+</html>

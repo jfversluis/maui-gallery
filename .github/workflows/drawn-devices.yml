@@ -1,0 +1,108 @@
+name: Drawn heads (devices)
+
+# Builds the drawn iOS, Android, Windows and Linux versions of the gallery: src/MauiGallery.Skia.{iOS,Android,Windows,Linux}
+# (Platform.Maui.Skia, https://shinylib.net/mauiplatforms/skia/) and src/MauiGallery.Impeller.{iOS,Android,Windows,Linux}
+# (Platform.Maui.Impeller, https://github.com/shinyorg/mauiplatforms/tree/main/docs/impeller). This workflow only builds;
+# drawn-macos.yml builds the macOS heads and web.yml the web ones.
+# Skip documentation and agent-only changes, but always build when app resources change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.github/assets/**'
+      - '!.github/skills/**'
+      - '!.maui/ai-assets.json'
+      - 'src/**/Resources/**'
+      - 'src/**/wwwroot/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: drawn-devices-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  XCODE_VERSION: '27.2'
+
+jobs:
+  mobile:
+    name: Build ${{ matrix.project }}
+    # .NET 11 for iOS requires Xcode 27.2, available on the xcode-27 image. The Android heads build there too.
+    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: MauiGallery.Skia.iOS
+            tfm: net11.0-ios
+          - project: MauiGallery.Impeller.iOS
+            tfm: net11.0-ios
+          - project: MauiGallery.Skia.Android
+            tfm: net11.0-android
+          - project: MauiGallery.Impeller.Android
+            tfm: net11.0-android
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_${{ env.XCODE_VERSION }}.app
+      - uses: actions/setup-java@v5
+        if: matrix.tfm == 'net11.0-android'
+        with:
+          distribution: microsoft
+          java-version: '21'
+      # The heads don't use UseMaui, but they need the iOS and Android SDKs, which come with the maui workload.
+      - run: dotnet workload install maui
+      - run: dotnet build src/${{ matrix.project }} -f ${{ matrix.tfm }} --configuration Release
+
+  windows:
+    name: Build ${{ matrix.project }}
+    # net11.0-windows with no OS version: no workload and no Windows App SDK.
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [MauiGallery.Skia.Windows, MauiGallery.Impeller.Windows]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet build src/${{ matrix.project }} --configuration Release
+
+  linux:
+    name: Build ${{ matrix.project }}
+    # Plain net11.0 with the GTK 4 host: no workload. Running it needs a display, GTK 4 and an OpenGL ES driver, which the
+    # build itself doesn't.
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [MauiGallery.Skia.Linux, MauiGallery.Impeller.Linux]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - run: dotnet build src/${{ matrix.project }} --configuration Release
