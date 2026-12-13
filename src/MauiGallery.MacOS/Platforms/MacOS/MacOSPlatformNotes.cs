@@ -52,8 +52,8 @@ internal sealed class MacOSPlatformNotes : IPlatformNotes
             + "no effect here."),
         ["transforms"] = new(
             "No 3D rotation",
-            $"{Backend}'s rotation doesn't show in AppKit, so the gallery turns views with AppKit's frame rotation instead. "
-            + "That rotation is flat: RotationX and RotationY, as in Tilt in 3D, leave the view as it is."),
+            $"{Backend} turns views with AppKit's frame rotation, which is flat: RotationX and RotationY, as in Tilt in 3D, "
+            + "leave the view as it is."),
         ["permissions"] = new(
             "Permission checks don't reach macOS",
             $"Permissions is a static .NET MAUI API with no macOS (AppKit) implementation: {Backend} provides the other "
