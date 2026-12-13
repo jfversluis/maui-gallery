@@ -53,35 +53,5 @@ public partial class AppShell
                 MacOSShell.SetSystemImage(section, symbol);
             }
         }
-
-        // TODO(maui-bug): the AppKit backend shows the tab strip unless the displayed page itself sets
-        // Shell.TabBarIsVisible, where .NET MAUI also looks up the page's Tab (which ApplyLayout sets). A Mac window
-        // always has the sidebar, so a page that doesn't set it (or clears it, as the Shell sample does) gets the
-        // hidden value instead.
-        DescendantAdded += (_, e) =>
-        {
-            if (e.Element is Page page)
-            {
-                page.PropertyChanged -= KeepTabBarHidden;
-                page.PropertyChanged += KeepTabBarHidden;
-                HideTabBarIfUnset(page);
-            }
-        };
-    }
-
-    private static void KeepTabBarHidden(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == TabBarIsVisibleProperty.PropertyName && sender is Page page)
-        {
-            HideTabBarIfUnset(page);
-        }
-    }
-
-    private static void HideTabBarIfUnset(Page page)
-    {
-        if (!page.IsSet(TabBarIsVisibleProperty))
-        {
-            SetTabBarIsVisible(page, false);
-        }
     }
 }
