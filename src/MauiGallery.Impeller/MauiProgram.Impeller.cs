@@ -8,6 +8,7 @@ using MauiGallery.Features.PlatformApis;
 using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
 using Microsoft.Maui.Platform.Impeller.Maps;
+using Platform.Maui.Themes.Impeller;
 
 namespace MauiGallery;
 
@@ -32,6 +33,7 @@ public static class MauiProgram
             // The Map, drawn by Impeller from OpenStreetMap tiles: no key needed.
             .UseMauiMapsImpeller()
             .UseFluentIcons()
+            .UseImpellerThemes()
             .UseFoldable()
             .ConfigureFonts(fonts =>
             {

@@ -1,0 +1,12 @@
+// MauiProgram.cs (package Platform.Maui.Themes): registers the themes' fonts
+builder.UseMauiApp<App>().UseMauiThemes();
+
+// App.xaml.cs: apply a theme where the app is created; it follows light and dark mode
+public App()
+{
+    InitializeComponent();
+    MauiThemes.Apply($(Theme), this);
+}
+
+// Switch at any time, or pass null to go back to the app's own styles
+MauiThemes.Apply(MauiThemes.Cupertino);

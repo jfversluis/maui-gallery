@@ -4,7 +4,7 @@
     "rollForward": "latestFeature"
   },
   "msbuild-sdks": {
-    "Platform.Maui.Web.Sdk": "0.9.2-beta"
+    "Platform.Maui.Web.Sdk": "0.9.3-beta"
   },
   "test": {
     "runner": "Microsoft.Testing.Platform"

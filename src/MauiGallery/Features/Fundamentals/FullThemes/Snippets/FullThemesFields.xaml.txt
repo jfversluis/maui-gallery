@@ -1,0 +1,12 @@
+<!-- No styles here: each field takes the theme's frame from its implicit style -->
+<VerticalStackLayout Spacing="12">
+    <SearchBar Placeholder="Search contacts" />
+    <Entry Placeholder="Full name" />
+    <Entry Placeholder="Email address" Keyboard="Email" />
+    <Picker Title="Country" ItemsSource="{Binding Countries}" />
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <DatePicker />
+        <TimePicker Grid.Column="1" />
+    </Grid>
+    <Editor Placeholder="Notes" HeightRequest="96" />
+</VerticalStackLayout>

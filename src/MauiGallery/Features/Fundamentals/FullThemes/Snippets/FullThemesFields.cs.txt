@@ -1,0 +1,10 @@
+// The drawn backends' bridges draw the fields (and a picker's drop-down, calendar and clock) in the theme's frames;
+// in the browser, Platform.Maui.Themes.Web's bridge does it with CSS.
+builder.UseMauiThemes();        // native: the platform's fields in the theme's colors and font
+// builder.UseSkiaThemes();     // Platform.Maui.Themes.Skia
+// builder.UseImpellerThemes(); // Platform.Maui.Themes.Impeller
+// builder.UseWebThemes();      // Platform.Maui.Themes.Web
+
+// The whole app, or only this form, as the preview does
+MauiThemes.Apply($(Theme), this);
+form.Resources.MergedDictionaries.Add(ThemeStyles.Create($(Theme), dark));

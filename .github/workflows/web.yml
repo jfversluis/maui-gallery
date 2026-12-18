@@ -44,6 +44,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
+  # The workload set, pinned to the Apple SDKs Xcode 27.2 builds with: 11.0.101.2 brought the 27.3 SDKs, which refuse
+  # to build with Xcode 27.2. Move it with XCODE_VERSION.
+  WORKLOAD_VERSION: 11.0.101.1
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
@@ -75,7 +78,7 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           global-json-file: global.json
-      - run: dotnet workload install ${{ matrix.workloads }}
+      - run: dotnet workload install ${{ matrix.workloads }} --version ${{ env.WORKLOAD_VERSION }}
       - run: dotnet publish ${{ matrix.project }} ${{ matrix.extra }} --configuration Release --output publish
       - uses: actions/upload-artifact@v4
         with:

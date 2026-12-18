@@ -1,0 +1,14 @@
+<!-- No styles here: the theme's implicit styles dress every control -->
+<VerticalStackLayout Spacing="14">
+    <Label Text="Account" StyleClass="Title" />
+    <Entry Placeholder="Display name" />
+    <Grid ColumnDefinitions="*,Auto">
+        <Label Text="Notifications" VerticalOptions="Center" />
+        <Switch Grid.Column="1" IsToggled="True" />
+    </Grid>
+    <Slider Value="0.6" />
+    <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
+        <Button Text="Cancel" StyleClass="Outlined" />
+        <Button Text="Save" />
+    </HorizontalStackLayout>
+</VerticalStackLayout>

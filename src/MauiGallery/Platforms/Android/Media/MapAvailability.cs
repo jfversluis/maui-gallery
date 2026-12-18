@@ -9,7 +9,8 @@ public static partial class MapAvailability
     // The key is injected into AndroidManifest.xml at build time from the MapsApiKey property; it's empty when unset.
     static partial void CheckApiKey(ref bool hasApiKey)
     {
-        var context = Platform.AppContext;
+        // Qualified: the Platform.Maui.* packages bring a root Platform namespace that hides MAUI's Platform class.
+        var context = Microsoft.Maui.ApplicationModel.Platform.AppContext;
         var packageManager = context.PackageManager;
         if (packageManager is null || context.PackageName is not { } packageName)
         {
