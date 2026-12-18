@@ -13,6 +13,7 @@
                     <Button Text="TwoPaneView documentation"
                             Style="{StaticResource LinkButton}"
                             HorizontalOptions="Start"
+                            Margin="-8,0,0,0"
                             Clicked="OnDocsClicked"
                             AutomationId="two-pane-macos-docs" />
                 </VerticalStackLayout>

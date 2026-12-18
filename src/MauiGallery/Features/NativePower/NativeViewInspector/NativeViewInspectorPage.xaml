@@ -25,7 +25,7 @@
                         <Label Text="Control" Style="{StaticResource OptionLabel}" />
                         <Picker x:Name="InspectorControl" SelectedIndexChanged="OnInspectorChanged" AutomationId="option-inspector-control" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="Shadow" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Shadow" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="InspectorShadow" Grid.Column="1" Toggled="OnInspectorChanged" AutomationId="option-inspector-shadow" />
                         </Grid>
                     </VerticalStackLayout>

@@ -54,7 +54,7 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Loop" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Loop" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicLoop" Grid.Column="1" IsToggled="True" Toggled="OnBasicLoopToggled" AutomationId="option-loop" />
                         </Grid>
                         <Label Text="{Binding Value, Source={x:Reference BasicPeek}, StringFormat='PeekAreaInsets: {0:0}', x:DataType=Slider}"

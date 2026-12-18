@@ -9,9 +9,10 @@
         the ScrollView on every other page; the footer keeps the last result clear of the bar.
     -->
     <Grid RowDefinitions="Auto,*" SafeAreaEdges="Container,Container,Container,None">
+        <!-- UISearchBar insets its field by 8, so 8 more lines it up with the results; AppKit's NSSearchField has no inset. -->
         <SearchBar Text="{Binding Query}"
                    Placeholder="Search controls and APIs"
-                   Margin="8,8,8,0"
+                   Margin="{OnPlatform Default='8,8,8,0', macOS='16,8,16,0'}"
                    BackgroundColor="Transparent"
                    SearchButtonPressed="OnSearchButtonPressed"
                    AutomationId="search-box"
@@ -30,8 +31,12 @@
                 </DataTemplate>
             </CollectionView.FooterTemplate>
             <CollectionView.ItemTemplate>
+                <!--
+                    TODO(maui-bug): Padding, not an item Margin: Windows and the AppKit backend ignore the margin of an
+                    item's root view, so the cards ran edge to edge.
+                -->
                 <DataTemplate x:DataType="GalleryItem">
-                    <ItemCard Margin="16,6"
+                    <ItemCard Padding="16,6"
                               Command="{Binding OpenItemCommand, Source={RelativeSource AncestorType={x:Type SearchViewModel}}, x:DataType=SearchViewModel}" />
                 </DataTemplate>
             </CollectionView.ItemTemplate>

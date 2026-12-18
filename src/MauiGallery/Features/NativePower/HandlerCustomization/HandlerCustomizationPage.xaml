@@ -45,7 +45,7 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="NativeTint.Color" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="NativeTint.Color" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="TintEnabled"
                                     Grid.Column="1"
                                     IsToggled="True"

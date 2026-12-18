@@ -31,7 +31,7 @@
                                Style="{StaticResource OptionLabel}" />
                         <Slider x:Name="BasicPadding" Minimum="0" Maximum="16" Value="8" AutomationId="option-basic-padding" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="IsEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-basic-enabled" />
                         </Grid>
                     </VerticalStackLayout>

@@ -13,6 +13,7 @@
                     <Button Text="Blazor WebAssembly documentation"
                             Style="{StaticResource LinkButton}"
                             HorizontalOptions="Start"
+                            Margin="-8,0,0,0"
                             Clicked="OnDocsClicked"
                             AutomationId="blazor-web-docs" />
                 </VerticalStackLayout>

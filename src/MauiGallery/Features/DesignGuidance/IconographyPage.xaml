@@ -115,7 +115,7 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsFavorite" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsFavorite" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="FavoriteSwitch" Grid.Column="1" Toggled="OnFavoriteOptionChanged" AutomationId="option-icon-favorite" />
                         </Grid>
                         <Label Text="Size" Style="{StaticResource OptionLabel}" />

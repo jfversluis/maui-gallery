@@ -7,7 +7,7 @@
 
     <!-- The same data in .NET MAUI controls -->
     <Label Text="{Summary}" FontAttributes="Bold" />
-    <VerticalStackLayout BindableLayout.ItemsSource="{Items}">
+    <VerticalStackLayout BindableLayout.ItemsSource="{Items}" Spacing="4">
         <BindableLayout.ItemTemplate>
             <DataTemplate x:DataType="local:PackingItem">
                 <HorizontalStackLayout Spacing="4">

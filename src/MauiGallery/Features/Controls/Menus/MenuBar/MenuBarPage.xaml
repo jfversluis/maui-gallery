@@ -69,7 +69,7 @@
                 </VerticalStackLayout>
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="IsEnabled (Sample menu)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="IsEnabled (Sample menu)" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="BasicEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-basic-enabled" />
                     </Grid>
                 </ControlExample.Options>
@@ -93,7 +93,7 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Add the menu" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Add the menu" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="DynamicShow"
                                     Grid.Column="1"
                                     IsToggled="True"

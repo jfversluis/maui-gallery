@@ -62,7 +62,8 @@
                                 <Setter Property="StrokeThickness" Value="1.5" />
                             </DataTrigger>
                         </Border.Triggers>
-                        <Grid RowDefinitions="*,Auto" AutomationProperties.ExcludedWithChildren="True">
+                        <!-- Every tile's well is as tall, so the names line up even when one caption wraps. -->
+                        <Grid RowDefinitions="Auto,*" AutomationProperties.ExcludedWithChildren="True">
                             <!-- The screenshot: transparent, on the stage color, at the size the platform drew it. -->
                             <Grid MinimumHeightRequest="{WellHeight}"
                                   Padding="{StaticResource Space12}"

@@ -26,18 +26,16 @@
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference BasicMinimum}, StringFormat='Minimum: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="BasicMinimum" Grid.Column="1" Minimum="0" Maximum="40" Increment="10" Value="0" AutomationId="option-basic-minimum" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{Binding Value, Source={x:Reference BasicMaximum}, StringFormat='Maximum: {0:0}', x:DataType=Stepper}"
-                                   Style="{StaticResource OptionLabel}"
-                                   VerticalOptions="Center" />
+                                   Style="{StaticResource OptionInlineLabel}" />
                             <Stepper x:Name="BasicMaximum" Grid.Column="1" Minimum="60" Maximum="200" Increment="20" Value="100" AutomationId="option-basic-maximum" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-basic-enabled" />
                         </Grid>
                     </VerticalStackLayout>
