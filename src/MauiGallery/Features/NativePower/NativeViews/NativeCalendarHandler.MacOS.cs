@@ -31,6 +31,18 @@ public sealed partial class NativeCalendarHandler : MacOSViewHandler<NativeCalen
         base.DisconnectHandler(platformView);
     }
 
+    // The picker draws its month at its natural size in the top-left corner, so it's centred in a wider space.
+    public override void PlatformArrange(Rect rect)
+    {
+        var width = PlatformView.FittingSize.Width;
+        if (width > 0 && width < rect.Width)
+        {
+            rect = new Rect(rect.X + ((rect.Width - width) / 2), rect.Y, width, rect.Height);
+        }
+
+        base.PlatformArrange(rect);
+    }
+
     private static void MapSelectedDate(NativeCalendarHandler handler, NativeCalendar calendar)
     {
         // Skip the date the picker already shows, such as one the user just clicked.

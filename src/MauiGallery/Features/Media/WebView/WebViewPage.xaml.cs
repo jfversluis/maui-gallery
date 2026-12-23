@@ -111,7 +111,7 @@ public sealed partial class WebViewPage : SamplePage
         {
             WebNavigationResult.Success => DisplayName(e.Url),
             WebNavigationResult.Cancel => string.Empty,
-            _ => $"Couldn't load {DisplayName(e.Url)} ({e.Result}). Check the connection, then Reload.",
+            _ => $"Couldn't load {(DisplayName(e.Url) is { Length: > 0 } name ? name : "the page")} ({e.Result}). Check the connection, then Reload.",
         };
         UrlExample.Output = $"Navigated: {ShortUrl(e.Url)} ({e.Result})";
     }

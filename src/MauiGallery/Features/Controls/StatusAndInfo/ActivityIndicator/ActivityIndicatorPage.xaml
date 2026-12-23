@@ -21,7 +21,7 @@
                 </HorizontalStackLayout>
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="IsRunning" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="IsRunning" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="BasicRunning" Grid.Column="1" IsToggled="True" AutomationId="option-basic-running" />
                     </Grid>
                 </ControlExample.Options>

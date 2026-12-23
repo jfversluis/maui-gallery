@@ -13,49 +13,36 @@ internal sealed class LinuxPlatformNotes : IPlatformNotes
     private static readonly Dictionary<string, PlatformNote> Notes = new(StringComparer.Ordinal)
     {
         ["menu-bar"] = new(
-            "Only the app's own menus show on Linux",
-            $"{Backend} builds the GTK menu bar once, from the Shell's MenuBarItems. Menus a page adds don't join it, a "
-            + "MenuFlyoutSubItem shows as a plain item without its submenu, shortcuts aren't shown or wired up, and changes "
-            + "made at run time (new menus, Text, IsEnabled) don't reach it."),
+            "Page menus don't show on Linux",
+            $"{Backend} builds the GTK menu bar from the Shell's MenuBarItems and follows changes to them, but menus a "
+            + "page adds don't join it in a Shell app, and shortcuts aren't shown."),
         ["keyboard-accelerators"] = new(
             "Shortcuts don't run on Linux yet",
             $"{Backend} doesn't connect KeyboardAccelerators to GTK shortcuts, and menus a page adds don't show in the menu "
             + "bar, so the shortcuts on this page do nothing. The app's own menu items run when clicked."),
         ["context-menu"] = new(
-            "Context menus are incomplete on Linux",
-            $"{Backend} shows ContextFlyout as a GTK popover menu, but only the items after the last separator, and no "
-            + "submenus. Right-clicking the samples on this page can close the window."),
-        ["toolbar-items"] = new(
-            "No toolbar on Linux yet",
-            $"{Backend} shows ToolbarItems in a NavigationPage's bar only, not in a Shell's, so the items on this page "
-            + "don't appear."),
-        ["shell"] = new(
-            "The sidebar and some navigation differ on Linux",
-            $"{Backend} shows the Shell's sections as tabs and doesn't show FlyoutContent, so the gallery's sidebar is "
-            + "missing. GoToAsync to a route in another tab opens the page, but the tab bar doesn't switch to it: select the tab."),
+            "Menu items have no icons on Linux",
+            $"{Backend} shows ContextFlyout as a GTK popover menu, but without the items' IconImageSource."),
         ["carousel-view"] = new(
-            "CarouselView ignores ItemTemplate on Linux",
-            $"{Backend} shows each item's ToString() instead of its ItemTemplate."),
+            "No peek on Linux",
+            $"{Backend} shows one item at a time, so PeekAreaInsets doesn't reveal the neighboring items."),
         ["indicator-view"] = new(
-            "CarouselView ignores ItemTemplate on Linux",
-            $"{Backend} shows each item's ToString() instead of the CarouselView's ItemTemplate. The indicators work."),
+            "Custom indicators don't show on Linux",
+            $"{Backend} draws its own dots and ignores IndicatorTemplate, so \"Design your own indicators\" shows the "
+            + "standard dots."),
         ["collection-view"] = new(
-            "CollectionView may stay empty on Linux",
-            $"{Backend} doesn't show the items of this page's CollectionView yet."),
+            "Loading more doesn't work on Linux",
+            $"{Backend} lays out lists and grids, but doesn't support RemainingItemsThreshold, so \"Load more as people "
+            + "scroll\" never loads the next page."),
         ["swipe-view"] = new(
-            "SwipeView content doesn't show on Linux",
-            $"{Backend} doesn't draw this page's SwipeView content yet, so there's nothing to swipe."),
+            "Execute mode doesn't run on Linux",
+            $"{Backend} reveals the SwipeItems, but a full swipe in Execute mode opens the row like Reveal mode instead "
+            + "of running the first item."),
         ["radio-button"] = new(
-            "Radio buttons look like check boxes on Linux",
-            $"{Backend} draws RadioButton as a GTK check button without a group, so it looks square. Choosing one still "
-            + "unchecks the others."),
-        ["brushes"] = new(
-            "Gradients don't show on Linux",
-            $"{Backend} paints a Border's Background with solid colors only and a BoxView with its Color, so "
-            + "LinearGradientBrush and RadialGradientBrush backgrounds don't show."),
-        ["shadows"] = new(
-            "Shadow opacity is ignored on Linux",
-            $"{Backend} draws Shadow as a CSS box-shadow without its Opacity, so shadows look stronger than on other platforms."),
+            "Some radio buttons look like check boxes on Linux",
+            $"{Backend} draws a RadioButton without a GroupName as a square GTK check button, though choosing one still "
+            + "unchecks the others. It shows only text Content and ignores ControlTemplate, so the last two samples show "
+            + "plain buttons."),
         ["handler-customization"] = new(
             "Handler customizations don't run on Linux",
             $"{Backend} has its own handler types, whose mappers don't include .NET MAUI's EntryHandler.Mapper and "
@@ -71,10 +58,6 @@ internal sealed class LinuxPlatformNotes : IPlatformNotes
         ["map"] = new(
             "No maps on Linux yet",
             $"{Backend} has no Map handler, so the map stays empty."),
-        ["web-view"] = new(
-            "Local pages don't load on Linux yet",
-            $"WebView is WebKitGTK and loads web addresses, but {Backend} doesn't resolve a file from Resources/Raw, so "
-            + "the bundled page shows an error."),
         ["hybrid-web-view"] = new(
             "Not available on Linux yet",
             $"{Backend} has no HybridWebView handler, so this page explains the control instead of showing it."),
@@ -87,8 +70,9 @@ internal sealed class LinuxPlatformNotes : IPlatformNotes
             "SecureStorage stores secrets through libsecret's secret-tool in a Secret Service keyring such as GNOME Keyring "
             + "or KWallet. Without one, it throws instead of saving."),
         ["sensors"] = new(
-            "No sensors on Linux",
-            "Desktop Linux has no accelerometer, gyroscope, compass, barometer or orientation sensor API, so IsSupported is false."),
+            "Sensors need IIO hardware on Linux",
+            "The Linux version reads sensors through the kernel's Industrial I/O (IIO) devices, which convertibles and "
+            + "tablets have but most desktops and laptops don't. Without one, IsSupported is false."),
         ["haptics-and-vibration"] = new(
             "No haptics on Linux",
             "Desktop Linux can't vibrate or give haptic feedback, so IsSupported is false."),

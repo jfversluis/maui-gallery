@@ -29,7 +29,7 @@
                         <Label Text="Placeholder" Style="{StaticResource OptionLabel}" />
                         <Entry x:Name="BasicPlaceholder" Text="Leave a comment" AutomationId="option-basic-placeholder" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="IsReadOnly" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsReadOnly" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicReadOnly" Grid.Column="1" AutomationId="option-basic-read-only" />
                         </Grid>
                     </VerticalStackLayout>

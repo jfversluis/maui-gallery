@@ -49,15 +49,15 @@
                                 SelectedIndex="0"
                                 AutomationId="option-map-type" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsScrollEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsScrollEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicScroll" Grid.Column="1" IsToggled="True" AutomationId="option-map-scroll" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsZoomEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsZoomEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicZoom" Grid.Column="1" IsToggled="True" AutomationId="option-map-zoom" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsTrafficEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsTrafficEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicTraffic" Grid.Column="1" AutomationId="option-map-traffic" />
                         </Grid>
                     </VerticalStackLayout>
@@ -95,7 +95,7 @@
                                 Value="5"
                                 AutomationId="option-map-radius" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Animated" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Animated" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="RegionAnimated" Grid.Column="1" IsToggled="True" AutomationId="option-map-animated" />
                         </Grid>
                     </VerticalStackLayout>
@@ -124,7 +124,7 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsShowingUser" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsShowingUser" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="UserShowing" Grid.Column="1" Toggled="OnShowingUserToggled" AutomationId="option-map-showing-user" />
                         </Grid>
                         <Label x:Name="UserError"
@@ -185,7 +185,7 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Hide the info window on tap" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Hide the info window on tap" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="PinsHideInfo" Grid.Column="1" AutomationId="option-map-hide-info" />
                         </Grid>
                         <Button Text="Remove dropped pins"
@@ -251,15 +251,15 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Polyline (route)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Polyline (route)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ShapesShowRoute" Grid.Column="1" IsToggled="True" AutomationId="option-map-show-route" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Polygon (park)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Polygon (park)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ShapesShowPark" Grid.Column="1" IsToggled="True" AutomationId="option-map-show-park" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Circle (radius)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Circle (radius)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ShapesShowCircle" Grid.Column="1" IsToggled="True" AutomationId="option-map-show-circle" />
                         </Grid>
                         <Label Text="{Binding Value, Source={x:Reference ShapesRadius}, x:DataType=Slider, StringFormat='Circle radius: {0:0} m'}" Style="{StaticResource OptionLabel}" />

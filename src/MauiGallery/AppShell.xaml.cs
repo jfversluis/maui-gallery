@@ -67,6 +67,7 @@ public partial class AppShell : Shell
 
     private void OnSearchClicked(object? sender, EventArgs e)
     {
+        // Without the gallery's sidebar there is no search box to focus, so open the Search page.
         if (FlyoutBehavior == FlyoutBehavior.Disabled)
         {
             _viewModel.GoToCommand.Execute(Features.Catalog.Routes.Search);

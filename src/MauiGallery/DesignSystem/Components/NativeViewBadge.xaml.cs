@@ -18,11 +18,16 @@ public partial class NativeViewBadge : ContentView
         set => SetValue(TargetProperty, value);
     }
 
-    /// <summary>Returns the first type in the inheritance chain that is not part of .NET MAUI itself.</summary>
+    /// <summary>
+    /// Returns the first type in the inheritance chain that is not part of .NET MAUI itself or a
+    /// <see cref="PlatformViewWrapperAttribute">wrapper</see> the gallery adds around it.
+    /// </summary>
     internal static Type PlatformTypeOf(Type type)
     {
         var current = type;
-        while (current.BaseType is { } baseType && current.Namespace?.StartsWith("Microsoft.Maui", StringComparison.Ordinal) == true)
+        while (current.BaseType is { } baseType &&
+               (current.Namespace?.StartsWith("Microsoft.Maui", StringComparison.Ordinal) == true ||
+                current.IsDefined(typeof(PlatformViewWrapperAttribute), inherit: false)))
         {
             current = baseType;
         }
@@ -97,3 +102,7 @@ public partial class NativeViewBadge : ContentView
         SemanticProperties.SetDescription(Pill, description);
     }
 }
+
+/// <summary>Marks a platform view subclass the gallery uses to work around a backend bug, so badges show the view it extends.</summary>
+[AttributeUsage(AttributeTargets.Class, Inherited = false)]
+internal sealed class PlatformViewWrapperAttribute : Attribute;

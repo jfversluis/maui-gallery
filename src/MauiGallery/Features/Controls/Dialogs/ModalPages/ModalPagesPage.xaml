@@ -19,7 +19,7 @@
                         AutomationId="sample-basic-button" />
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="animated" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="animated" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="BasicAnimated" Grid.Column="1" IsToggled="True" AutomationId="option-basic-animated" />
                     </Grid>
                 </ControlExample.Options>

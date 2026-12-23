@@ -119,7 +119,7 @@
                                 SelectedIndexChanged="OnUriOptionsChanged"
                                 AutomationId="option-image-uri" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="CachingEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="CachingEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="UriCaching" Grid.Column="1" IsToggled="True" Toggled="OnUriOptionsChanged" AutomationId="option-image-caching" />
                         </Grid>
                         <Label Text="CacheValidity" Style="{StaticResource OptionLabel}" />
@@ -171,7 +171,7 @@
                        AutomationId="sample-image-gif" />
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="IsAnimationPlaying" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="IsAnimationPlaying" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="GifPlaying" Grid.Column="1" IsToggled="True" AutomationId="option-image-animation" />
                     </Grid>
                 </ControlExample.Options>

@@ -29,11 +29,11 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="AdjustsFontSizeToFitWidth" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="AdjustsFontSizeToFitWidth" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="IosAdjusts" Grid.Column="1" IsToggled="True" AutomationId="option-specifics-ios-adjusts" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="UpdateOnTap" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="UpdateOnTap" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="IosUpdateOnTap" Grid.Column="1" IsToggled="True" AutomationId="option-specifics-ios-update-on-tap" />
                         </Grid>
                         <Label Text="CursorColor" Style="{StaticResource OptionLabel}" />
@@ -101,7 +101,8 @@
                         <Label Text="AccessKey" Style="{StaticResource OptionLabel}" />
                         <Entry x:Name="WindowsAccessKey" Text="S" MaxLength="1" AutomationId="option-specifics-windows-access-key" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="DetectReadingOrderFromContent" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <!-- A zero-width space lets the long name wrap between words. -->
+                            <Label Text="DetectReadingOrder&#x200B;FromContent" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="WindowsReadingOrder" Grid.Column="1" IsToggled="True" AutomationId="option-specifics-windows-reading-order" />
                         </Grid>
                     </VerticalStackLayout>

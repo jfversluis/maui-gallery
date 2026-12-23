@@ -72,7 +72,7 @@
                 </VerticalStackLayout>
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Same day: IsEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="Same day: IsEnabled" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="BasicSameDayEnabled" Grid.Column="1" IsToggled="False" AutomationId="option-basic-enabled" />
                     </Grid>
                 </ControlExample.Options>
@@ -89,7 +89,8 @@
                             CSharpSource="RadioButtonGroup.cs.txt">
                 <VerticalStackLayout x:Name="GroupSample" Spacing="12" x:DataType="RadioButtonSizeViewModel">
                     <VerticalStackLayout RadioButtonGroup.GroupName="size"
-                                         RadioButtonGroup.SelectedValue="{.Size}">
+                                         RadioButtonGroup.SelectedValue="{.Size}"
+                                         Spacing="4">
                         <RadioButton x:Name="SmallRadio" Content="Small" Value="S" AutomationId="sample-group-small" />
                         <RadioButton Content="Medium" Value="M" AutomationId="sample-group-medium" />
                         <RadioButton Content="Large" Value="L" AutomationId="sample-group-large" />

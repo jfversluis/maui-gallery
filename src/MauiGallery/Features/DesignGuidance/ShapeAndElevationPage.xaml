@@ -117,7 +117,7 @@
                                 SelectedIndexChanged="OnShadowChanged"
                                 AutomationId="option-shape-shadow" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Outline" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Outline" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="CardOutline" Grid.Column="1" IsToggled="True" Toggled="OnOutlineToggled" AutomationId="option-shape-outline" />
                         </Grid>
                     </VerticalStackLayout>

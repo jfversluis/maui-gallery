@@ -55,11 +55,11 @@
                             </Picker.ItemsSource>
                         </Picker>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsPresented" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsPresented" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="LayoutPresented" Grid.Column="1" AutomationId="option-layout-presented" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsGestureEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsGestureEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="LayoutGesture" Grid.Column="1" IsToggled="True" AutomationId="option-layout-gesture" />
                         </Grid>
                     </VerticalStackLayout>

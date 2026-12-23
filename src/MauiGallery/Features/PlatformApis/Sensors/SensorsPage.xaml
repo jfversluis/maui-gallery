@@ -174,7 +174,7 @@
                                 SelectedIndex="{SpeedIndex}"
                                 AutomationId="option-sensors-compass-speed" />
                         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
-                            <Label Text="ApplyLowPassFilter" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="ApplyLowPassFilter" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="CompassLowPass"
                                     Grid.Column="1"
                                     IsToggled="{ApplyLowPassFilter}"

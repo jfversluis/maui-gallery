@@ -22,7 +22,7 @@
 
 <!-- Using it -->
 <local:SectionView Title="Notifications">
-    <VerticalStackLayout>
+    <VerticalStackLayout Spacing="8">
         <Grid ColumnDefinitions="*,Auto">
             <Label Text="Messages" VerticalOptions="Center" />
             <Switch Grid.Column="1" IsToggled="True" />

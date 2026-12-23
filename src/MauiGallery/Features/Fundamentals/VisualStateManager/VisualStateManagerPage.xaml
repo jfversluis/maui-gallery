@@ -76,7 +76,7 @@
                 </VerticalStackLayout>
                 <ControlExample.Options>
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="IsEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                        <Label Text="IsEnabled" Style="{StaticResource OptionInlineLabel}" />
                         <Switch x:Name="CommonEnabled" Grid.Column="1" IsToggled="True" AutomationId="option-vsm-enabled" />
                     </Grid>
                 </ControlExample.Options>

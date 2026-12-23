@@ -38,7 +38,7 @@
                         <Label Text="Subtitle" Style="{StaticResource OptionLabel}" />
                         <Entry x:Name="BasicSubtitle" Text="Inbox" TextChanged="OnOptionChanged" AutomationId="option-basic-subtitle" />
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Icon" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Icon" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="BasicIcon" Grid.Column="1" IsToggled="True" Toggled="OnOptionChanged" AutomationId="option-basic-icon" />
                         </Grid>
                         <Label Text="BackgroundColor" Style="{StaticResource OptionLabel}" />
@@ -82,15 +82,15 @@
                 <ControlExample.Options>
                     <VerticalStackLayout Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="LeadingContent (back)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="LeadingContent (back)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ContentLeading" Grid.Column="1" Toggled="OnOptionChanged" AutomationId="option-content-leading" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Content (search)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Content (search)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ContentSearch" Grid.Column="1" IsToggled="True" Toggled="OnOptionChanged" AutomationId="option-content-search" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="TrailingContent (account)" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="TrailingContent (account)" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="ContentTrailing" Grid.Column="1" IsToggled="True" Toggled="OnOptionChanged" AutomationId="option-content-trailing" />
                         </Grid>
                     </VerticalStackLayout>

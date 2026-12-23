@@ -30,11 +30,11 @@
                 <ControlExample.Options>
                     <VerticalStackLayout x:Name="EmailOptions" x:DataType="EmailViewModel" Spacing="8">
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="HTML body" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="HTML body" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="EmailHtml" Grid.Column="1" IsToggled="{IsHtml}" AutomationId="option-email-html" />
                         </Grid>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="Attach a file" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="Attach a file" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="EmailAttach" Grid.Column="1" IsToggled="{AttachLog}" AutomationId="option-email-attach" />
                         </Grid>
                     </VerticalStackLayout>

@@ -6,7 +6,7 @@
     The Razor SDK compiles the .razor components of the BlazorWebView sample.
 
     This project owns no pages: it links the app's XAML and C# from ../MauiGallery, leaving the Platforms folder,
-    MauiProgram.cs and the samples the backend can't run yet (HybridWebView, Map, TwoPaneView: Platforms/MacOS
+    MauiProgram.cs and the samples the backend can't run yet (HybridWebView and Map: Platforms/MacOS
     has pages explaining why) behind, and adds its
     own startup (MauiProgram.cs) and the Platforms/MacOS code.
   -->
@@ -45,10 +45,10 @@
 
   <ItemGroup>
     <Compile Include="..\MauiGallery\**\*.cs"
-             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\HybridWebViewPage.xaml.cs;..\MauiGallery\Features\Media\Map\MapPage.xaml.cs;..\MauiGallery\Features\Controls\Layout\TwoPaneView\TwoPaneViewPage.xaml.cs"
+             Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\MauiProgram.cs;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\HybridWebViewPage.xaml.cs;..\MauiGallery\Features\Media\Map\MapPage.xaml.cs"
              Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <MauiXaml Include="..\MauiGallery\**\*.xaml"
-              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\HybridWebViewPage.xaml;..\MauiGallery\Features\Media\Map\MapPage.xaml;..\MauiGallery\Features\Controls\Layout\TwoPaneView\TwoPaneViewPage.xaml"
+              Exclude="..\MauiGallery\Platforms\**;..\MauiGallery\obj\**;..\MauiGallery\bin\**;..\MauiGallery\Features\Media\HybridWebView\HybridWebViewPage.xaml;..\MauiGallery\Features\Media\Map\MapPage.xaml"
               Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- RazorComponent, not Content: the BlazorWebView targets remove .razor files from Content. -->
     <RazorComponent Include="..\MauiGallery\**\*.razor"

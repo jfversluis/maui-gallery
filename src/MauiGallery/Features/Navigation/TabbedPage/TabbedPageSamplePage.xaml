@@ -99,7 +99,7 @@
                             </Picker.ItemsSource>
                         </Picker>
                         <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="IsSwipePagingEnabled" Style="{StaticResource OptionLabel}" VerticalOptions="Center" />
+                            <Label Text="IsSwipePagingEnabled" Style="{StaticResource OptionInlineLabel}" />
                             <Switch x:Name="PlacementSwipe" Grid.Column="1" IsToggled="True" AutomationId="option-placement-swipe" />
                         </Grid>
                     </VerticalStackLayout>

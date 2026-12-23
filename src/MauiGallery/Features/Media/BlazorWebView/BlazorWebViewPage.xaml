@@ -46,7 +46,7 @@
                     <Label Text="{$'.NET MAUI controls: {Summary}'}"
                            FontAttributes="Bold"
                            AutomationId="sample-blazor-summary" />
-                    <VerticalStackLayout BindableLayout.ItemsSource="{Items}" AutomationId="sample-blazor-items">
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Items}" Spacing="4" AutomationId="sample-blazor-items">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="PackingItem">
                                 <HorizontalStackLayout Spacing="4">
