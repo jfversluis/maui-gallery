@@ -25,13 +25,19 @@
                         <Entry Placeholder="Display name" AutomationId="sample-full-theme-entry" />
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="Notifications" VerticalOptions="Center" />
-                            <Switch Grid.Column="1" IsToggled="True" AutomationId="sample-full-theme-switch" />
+                            <Switch Grid.Column="1"
+                                    IsToggled="True"
+                                    SemanticProperties.Description="Notifications"
+                                    AutomationId="sample-full-theme-switch" />
                         </Grid>
                         <HorizontalStackLayout Spacing="8">
-                            <CheckBox IsChecked="True" VerticalOptions="Center" />
+                            <CheckBox IsChecked="True"
+                                      VerticalOptions="Center"
+                                      SemanticProperties.Description="Weekly summary email" />
                             <Label Text="Weekly summary email" VerticalOptions="Center" />
                         </HorizontalStackLayout>
-                        <Slider Value="0.6" />
+                        <Label Text="Notification volume" />
+                        <Slider Value="0.6" SemanticProperties.Description="Notification volume" />
                         <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
                             <Button Text="Cancel" StyleClass="Outlined" />
                             <Button Text="Save" AutomationId="sample-full-theme-save" />
@@ -132,9 +138,10 @@
                                 </x:Array>
                             </Picker.ItemsSource>
                         </Picker>
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <!-- Side by side when both fit; FullThemesPage.xaml.cs stacks them on narrow stages. -->
+                        <Grid x:Name="DateTimeRow" ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="12">
                             <DatePicker AutomationId="sample-theme-fields-date" />
-                            <TimePicker Grid.Column="1" AutomationId="sample-theme-fields-time" />
+                            <TimePicker x:Name="FieldsTime" Grid.Column="1" AutomationId="sample-theme-fields-time" />
                         </Grid>
                         <Editor Placeholder="Notes" HeightRequest="96" AutomationId="sample-theme-fields-editor" />
                     </VerticalStackLayout>

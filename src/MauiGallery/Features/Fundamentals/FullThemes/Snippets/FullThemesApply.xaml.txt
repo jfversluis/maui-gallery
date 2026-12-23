@@ -4,9 +4,14 @@
     <Entry Placeholder="Display name" />
     <Grid ColumnDefinitions="*,Auto">
         <Label Text="Notifications" VerticalOptions="Center" />
-        <Switch Grid.Column="1" IsToggled="True" />
+        <Switch Grid.Column="1" IsToggled="True" SemanticProperties.Description="Notifications" />
     </Grid>
-    <Slider Value="0.6" />
+    <HorizontalStackLayout Spacing="8">
+        <CheckBox IsChecked="True" VerticalOptions="Center" SemanticProperties.Description="Weekly summary email" />
+        <Label Text="Weekly summary email" VerticalOptions="Center" />
+    </HorizontalStackLayout>
+    <Label Text="Notification volume" />
+    <Slider Value="0.6" SemanticProperties.Description="Notification volume" />
     <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
         <Button Text="Cancel" StyleClass="Outlined" />
         <Button Text="Save" />

@@ -4,6 +4,7 @@
     <Entry Placeholder="Full name" />
     <Entry Placeholder="Email address" Keyboard="Email" />
     <Picker Title="Country" ItemsSource="{Binding Countries}" />
+    <!-- Side by side when both fit; on a narrow screen, put the time picker in a second row -->
     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
         <DatePicker />
         <TimePicker Grid.Column="1" />

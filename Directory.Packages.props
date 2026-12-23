@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.9.3-beta</MauiWebVersion>
+    <MauiWebVersion Condition="'$(MauiWebVersion)' == ''">0.9.5-beta</MauiWebVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Web">
@@ -50,7 +50,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiSkiaVersion Condition="'$(MauiSkiaVersion)' == ''">0.3.6-beta</MauiSkiaVersion>
+    <MauiSkiaVersion Condition="'$(MauiSkiaVersion)' == ''">0.3.11-beta</MauiSkiaVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Skia">
@@ -73,7 +73,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiImpellerVersion Condition="'$(MauiImpellerVersion)' == ''">0.3.6-beta</MauiImpellerVersion>
+    <MauiImpellerVersion Condition="'$(MauiImpellerVersion)' == ''">0.3.11-beta</MauiImpellerVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Impeller">
@@ -102,7 +102,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiThemesVersion Condition="'$(MauiThemesVersion)' == ''">0.1.1-beta</MauiThemesVersion>
+    <MauiThemesVersion Condition="'$(MauiThemesVersion)' == ''">0.1.2-beta</MauiThemesVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Themes">
