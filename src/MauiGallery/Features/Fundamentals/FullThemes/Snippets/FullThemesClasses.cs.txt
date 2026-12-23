@@ -1,0 +1,5 @@
+// The whole app: MauiThemes.Apply($(Theme), this);
+
+// Only one view and its children: the theme's styles in that view's resources
+var dark = Application.Current!.RequestedTheme == AppTheme.Dark;
+preview.Resources.MergedDictionaries.Add(ThemeStyles.Create($(Theme), dark));

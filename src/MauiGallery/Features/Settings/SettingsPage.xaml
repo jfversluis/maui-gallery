@@ -55,6 +55,12 @@
                 </Border>
                 <FlexLayout Style="{StaticResource ActionRow}">
                     <Button Text="Source on GitHub" Style="{StaticResource ActionRowButton}" Command="{Binding OpenRepositoryCommand}" />
+                    <!-- The browser and drawn builds: the backend they run on (Platform.Maui.Web, .Skia or .Impeller) -->
+                    <Button Text="{x:Static SettingsViewModel.MauiPlatformsButtonText}"
+                            IsVisible="{x:Static SettingsViewModel.ShowMauiPlatforms}"
+                            Style="{StaticResource ActionRowButton}"
+                            Command="{Binding OpenMauiPlatformsCommand}"
+                            AutomationId="settings-mauiplatforms" />
                     <Button Text="Report an issue" Style="{StaticResource ActionRowButton}" Command="{Binding ReportIssueCommand}" />
                     <Button Text="Privacy policy" Style="{StaticResource ActionRowButton}" Command="{Binding OpenPrivacyPolicyCommand}" />
                 </FlexLayout>

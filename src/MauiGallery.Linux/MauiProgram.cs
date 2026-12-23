@@ -9,6 +9,7 @@ using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
 using Microsoft.Maui.Platforms.Linux.Gtk4.Essentials.Hosting;
 using Microsoft.Maui.Platforms.Linux.Gtk4.Hosting;
+using Platform.Maui.Themes;
 #if DEBUG
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.DevFlow.Agent.Gtk;
@@ -31,6 +32,7 @@ public static class MauiProgram
             .UseMauiAppLinuxGtk4<App>()
             .AddLinuxGtk4Essentials()
             .UseFluentIcons()
+            .UseMauiThemes()
             .UseFoldable()
             .ConfigureFonts(fonts =>
             {

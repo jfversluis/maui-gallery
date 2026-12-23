@@ -8,6 +8,7 @@ using MauiGallery.Features.PlatformApis;
 using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
 using Microsoft.Maui.Platform.Skia.Maps;
+using Platform.Maui.Themes.Skia;
 
 namespace MauiGallery;
 
@@ -31,6 +32,7 @@ public static class MauiProgram
             // The Map, drawn by Skia from OpenStreetMap tiles: no key needed.
             .UseMauiMapsSkia()
             .UseFluentIcons()
+            .UseSkiaThemes()
             .UseFoldable()
             .ConfigureFonts(fonts =>
             {

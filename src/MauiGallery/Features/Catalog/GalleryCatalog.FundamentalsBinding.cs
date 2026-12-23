@@ -87,10 +87,23 @@ public sealed partial class GalleryCatalog
             IconGlyph = FluentIconsRegular.DarkTheme24,
             PageType = typeof(AppThemePage),
             Keywords = ["theme", "dark mode", "light mode", "AppThemeBinding", "UserAppTheme", "RequestedTheme", "PlatformAppTheme", "RequestedThemeChanged", "SetAppThemeColor", "DynamicResource", "appearance"],
-            RelatedIds = ["styles-and-resources", "color", "visual-state-manager"],
+            RelatedIds = ["styles-and-resources", "color", "visual-state-manager", "full-themes"],
             DocsUrl = new(DocsRoot + "user-interface/system-theme-changes"),
             ApiUrl = new(ApiRoot + "microsoft.maui.controls.application.userapptheme"),
             SourceUrl = new(SourceRoot + "Fundamentals/AppTheme"),
+        },
+        new()
+        {
+            Id = "full-themes",
+            Title = "Full themes",
+            Description = "Restyle every stock control at once with Cupertino, Material 3, Fluent 2, Adwaita, macOS or High Contrast, light and dark.",
+            CategoryId = CategoryIds.Fundamentals,
+            IconGlyph = FluentIconsRegular.PaintBrush24,
+            PageType = typeof(FullThemesPage),
+            Keywords = ["theme", "themes", "design system", "Platform.Maui.Themes", "MauiThemes", "ThemeStyles", "Cupertino", "Material", "Material 3", "Material You", "Fluent", "Fluent 2", "WinUI", "Adwaita", "GNOME", "macOS", "high contrast", "StyleClass", "implicit styles", "dark mode"],
+            RelatedIds = ["app-theme", "styles-and-resources", "color", "typography"],
+            DocsUrl = new("https://github.com/shinyorg/mauiplatforms/tree/main/docs/themes"),
+            SourceUrl = new(SourceRoot + "Fundamentals/FullThemes"),
         },
         new()
         {

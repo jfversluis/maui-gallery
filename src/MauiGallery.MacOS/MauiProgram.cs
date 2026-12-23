@@ -9,6 +9,7 @@ using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
 using Microsoft.Maui.Platforms.MacOS.Essentials;
 using Microsoft.Maui.Platforms.MacOS.Hosting;
+using Platform.Maui.Themes;
 #if DEBUG
 using Microsoft.Extensions.Logging;
 using Microsoft.Maui.DevFlow.Agent;
@@ -32,6 +33,7 @@ public static class MauiProgram
             .AddMacOSEssentials()
             .UseFoldable()
             .UseFluentIcons()
+            .UseMauiThemes()
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("Inter-Regular.ttf", "Inter");

@@ -77,6 +77,7 @@
     <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="IconFont.Maui.FluentIcons" />
+    <PackageReference Include="Platform.Maui.Themes" />
     <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4" />
     <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" />
     <PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.BlazorWebView" />
