@@ -8,6 +8,7 @@ using MauiGallery.Features.PlatformApis;
 using MauiGallery.Services;
 using Microsoft.Maui.Foldable;
 using Microsoft.Maui.Platform.Impeller.Maps;
+using Platform.Maui.Themes.Impeller;
 
 namespace MauiGallery;
 
@@ -32,6 +33,7 @@ public static class MauiProgram
             // The Map, drawn by Impeller from OpenStreetMap tiles: no key needed.
             .UseMauiMapsImpeller()
             .UseFluentIcons()
+            .UseImpellerThemes()
             .UseFoldable()
             .ConfigureFonts(fonts =>
             {
@@ -48,7 +50,7 @@ public static class MauiProgram
             .UsePlatformApisDeviceSamples()
             .UseMediaSamples();
 
-        // Preferences, Browser, Clipboard, AppInfo and DeviceInfo come from the head's Essentials (UseImpellerWebEssentials,
+        // Preferences, Browser, Clipboard, AppInfo and DeviceInfo come from the head's Essentials (UseWebEssentials,
         // UseImpellerMacOSEssentials), which .NET MAUI connects to the static facades when the app is built. So only the
         // messenger and the head's page notes are registered here; GalleryServices registers the rest.
         var catalog = new GalleryCatalog();

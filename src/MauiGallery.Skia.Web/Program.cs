@@ -1,5 +1,5 @@
 using MauiGallery.Services;
-using Microsoft.Maui.Essentials.Skia.Web;
+using Microsoft.Maui.Essentials.Web;
 using Microsoft.Maui.Platform.Skia.Web;
 
 namespace MauiGallery;
@@ -12,7 +12,7 @@ public sealed class GallerySkiaWebApp : WebSkiaApplication
         builder
             // The browser host draws the app into one canvas; its Essentials are the browser's.
             .UseMauiAppSkiaWeb(MauiProgram.CreateApp)
-            .UseSkiaWebEssentials()
+            .UseWebEssentials()
             .ConfigureGallery(new SkiaPlatformNotes(SkiaWebPlatformNotes.Notes));
 
         var app = builder.Build();

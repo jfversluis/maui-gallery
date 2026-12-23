@@ -51,7 +51,7 @@
 
   <ItemGroup>
     <PackageReference Include="Platform.Maui.Skia.Web" />
-    <PackageReference Include="Platform.Maui.Skia.Web.Essentials" />
+    <PackageReference Include="Platform.Maui.Web.Essentials" />
   </ItemGroup>
 
   <ItemGroup>

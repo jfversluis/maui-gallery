@@ -39,6 +39,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  # The workload set, pinned to the Apple SDKs Xcode 27.2 builds with: 11.0.101.2 brought the 27.3 SDKs, which refuse
+  # to build with Xcode 27.2. Move it with XCODE_VERSION.
+  WORKLOAD_VERSION: 11.0.101.1
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
   XCODE_VERSION: '27.2'
@@ -58,5 +61,5 @@ jobs:
           global-json-file: global.json
       - name: Select Xcode
         run: sudo xcode-select --switch /Applications/Xcode_${{ env.XCODE_VERSION }}.app
-      - run: dotnet workload install maui macos
+      - run: dotnet workload install maui macos --version ${{ env.WORKLOAD_VERSION }}
       - run: dotnet build src/${{ matrix.project }} -f net11.0-macos --configuration Release

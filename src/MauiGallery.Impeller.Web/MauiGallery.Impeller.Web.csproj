@@ -50,7 +50,7 @@
 
   <ItemGroup>
     <PackageReference Include="Platform.Maui.Impeller.Web" />
-    <PackageReference Include="Platform.Maui.Impeller.Web.Essentials" />
+    <PackageReference Include="Platform.Maui.Web.Essentials" />
   </ItemGroup>
 
   <ItemGroup>

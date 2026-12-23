@@ -1,5 +1,5 @@
 using MauiGallery.Services;
-using Microsoft.Maui.Essentials.Impeller.Web;
+using Microsoft.Maui.Essentials.Web;
 using Microsoft.Maui.Platform.Impeller.Web;
 
 namespace MauiGallery;
@@ -12,7 +12,7 @@ public sealed class GalleryImpellerWebApp : WebImpellerApplication
         builder
             // The browser host draws the app into one canvas with Impeller on WebGL2; its Essentials are the browser's.
             .UseMauiAppImpellerWeb(MauiProgram.CreateApp)
-            .UseImpellerWebEssentials()
+            .UseWebEssentials()
             .ConfigureGallery(new ImpellerPlatformNotes(ImpellerWebPlatformNotes.Notes));
 
         var app = builder.Build();

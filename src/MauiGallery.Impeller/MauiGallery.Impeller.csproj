@@ -65,6 +65,7 @@
     <PackageReference Include="Microsoft.Maui.Controls.Foldable" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="IconFont.Maui.FluentIcons" />
+    <PackageReference Include="Platform.Maui.Themes.Impeller" />
     <!-- The drawn handlers (the native views samples derive from them) and the Map drawn from OpenStreetMap tiles. -->
     <PackageReference Include="Platform.Maui.Impeller" />
     <PackageReference Include="Platform.Maui.Impeller.Maps" />

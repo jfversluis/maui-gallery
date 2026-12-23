@@ -1,0 +1,165 @@
+<SamplePage x:Class="MauiGallery.Features.Fundamentals.FullThemesPage"
+            x:DataType="SamplePageViewModel">
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageContent}">
+            <ControlPageHeader />
+
+            <!-- 1. A whole theme -->
+            <ControlExample x:Name="ApplyExample"
+                            Title="Apply a full theme"
+                            Description="Platform.Maui.Themes restyles every stock control at once: colors for light and dark, a type ramp and fonts, corner radii and control sizes, all as implicit styles, so the controls need no styles of their own. Register the fonts with UseMauiThemes and apply a theme in the App constructor; MauiThemes.Apply switches it again at any time. This preview applies the theme to itself only, so the gallery keeps its own look."
+                            ShowNativeBadge="False"
+                            ShowStyleToggle="False"
+                            XamlSource="FullThemesApply.xaml.txt"
+                            CSharpSource="FullThemesApply.cs.txt">
+                <Border x:Name="ApplyStage"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 16"
+                        StrokeThickness="0"
+                        BackgroundColor="{DynamicResource Theme.Background}"
+                        WidthRequest="{OnIdiom Phone=280, Default=340}"
+                        AutomationId="sample-full-theme">
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="Account" StyleClass="Title" />
+                        <Label Text="Signed in as alex@contoso.com" />
+                        <Entry Placeholder="Display name" AutomationId="sample-full-theme-entry" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Notifications" VerticalOptions="Center" />
+                            <Switch Grid.Column="1"
+                                    IsToggled="True"
+                                    SemanticProperties.Description="Notifications"
+                                    AutomationId="sample-full-theme-switch" />
+                        </Grid>
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox IsChecked="True"
+                                      VerticalOptions="Center"
+                                      SemanticProperties.Description="Weekly summary email" />
+                            <Label Text="Weekly summary email" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Text="Notification volume" />
+                        <Slider Value="0.6" SemanticProperties.Description="Notification volume" />
+                        <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
+                            <Button Text="Cancel" StyleClass="Outlined" />
+                            <Button Text="Save" AutomationId="sample-full-theme-save" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+                <ControlExample.Options>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Theme" Style="{StaticResource OptionLabel}" />
+                        <Picker x:Name="ApplyTheme"
+                                SelectedIndexChanged="OnThemeChanged"
+                                AutomationId="option-full-theme" />
+                    </VerticalStackLayout>
+                </ControlExample.Options>
+                <ControlExample.Substitutions>
+                    <Substitution x:Name="ApplyThemeSubstitution" Key="Theme" IsExpression="True" />
+                </ControlExample.Substitutions>
+            </ControlExample>
+
+            <!-- 2. Style classes -->
+            <ControlExample x:Name="ClassesExample"
+                            Title="Type ramp and style classes"
+                            Description="Each theme also defines style classes: Display, Headline, Title, Subtitle, Body and Caption for text, Filled, Tonal, Outlined, Text and Destructive for buttons, and Card for a Border. Set StyleClass and the control follows whichever theme is applied. To theme only part of an app, as this preview does, merge ThemeStyles.Create into that view's resources."
+                            ShowNativeBadge="False"
+                            ShowStyleToggle="False"
+                            XamlSource="FullThemesClasses.xaml.txt"
+                            CSharpSource="FullThemesClasses.cs.txt">
+                <Border x:Name="ClassesStage"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 16"
+                        StrokeThickness="0"
+                        BackgroundColor="{DynamicResource Theme.Background}"
+                        WidthRequest="{OnIdiom Phone=280, Default=420}"
+                        AutomationId="sample-theme-classes">
+                    <VerticalStackLayout Spacing="16">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Display" StyleClass="Display" />
+                            <Label Text="Headline" StyleClass="Headline" />
+                            <Label Text="Title" StyleClass="Title" />
+                            <Label Text="Subtitle" StyleClass="Subtitle" />
+                            <Label Text="Body text reads at the theme's body size." StyleClass="Body" />
+                            <Label Text="A caption, in the secondary text color." StyleClass="Caption" />
+                        </VerticalStackLayout>
+                        <FlexLayout Wrap="Wrap" JustifyContent="Start">
+                            <Button Text="Filled" Margin="0,0,8,8" />
+                            <Button Text="Tonal" StyleClass="Tonal" Margin="0,0,8,8" />
+                            <Button Text="Outlined" StyleClass="Outlined" Margin="0,0,8,8" />
+                            <Button Text="Text" StyleClass="Text" Margin="0,0,8,8" />
+                            <Button Text="Delete" StyleClass="Destructive" Margin="0,0,8,8" />
+                        </FlexLayout>
+                        <Border StyleClass="Card" Padding="16">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Card" StyleClass="Subtitle" />
+                                <Label Text="A Border with StyleClass Card: the theme's surface, corner radius and outline." StyleClass="Caption" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+                <ControlExample.Options>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Theme" Style="{StaticResource OptionLabel}" />
+                        <Picker x:Name="ClassesTheme"
+                                SelectedIndexChanged="OnThemeChanged"
+                                AutomationId="option-theme-classes" />
+                    </VerticalStackLayout>
+                </ControlExample.Options>
+                <ControlExample.Substitutions>
+                    <Substitution x:Name="ClassesThemeSubstitution" Key="Theme" IsExpression="True" />
+                </ControlExample.Substitutions>
+            </ControlExample>
+
+            <!-- 3. Text and picker fields -->
+            <ControlExample x:Name="FieldsExample"
+                            Title="Text and picker fields"
+                            Description="Entry, Editor, SearchBar and the pickers take the theme's own field look: iOS rounded-rect fields and a gray search capsule for Cupertino, outlined fields for Material 3, WinUI text boxes for Fluent, filled entries for Adwaita, with the theme's hover and focus edges. On the drawn backends (Skia, Impeller) a picker's drop-down, calendar and clock open in the theme too, and in the browser its pop-ups follow the theme's light or dark scheme and accent. Native iOS, Android and Windows keep their platform fields and take the theme's colors and font."
+                            ShowNativeBadge="False"
+                            ShowStyleToggle="False"
+                            XamlSource="FullThemesFields.xaml.txt"
+                            CSharpSource="FullThemesFields.cs.txt">
+                <Border x:Name="FieldsStage"
+                        Padding="20"
+                        StrokeShape="RoundRectangle 16"
+                        StrokeThickness="0"
+                        BackgroundColor="{DynamicResource Theme.Background}"
+                        WidthRequest="{OnIdiom Phone=280, Default=380}"
+                        AutomationId="sample-theme-fields">
+                    <VerticalStackLayout Spacing="12">
+                        <SearchBar Placeholder="Search contacts" AutomationId="sample-theme-fields-search" />
+                        <Entry Placeholder="Full name" AutomationId="sample-theme-fields-entry" />
+                        <Entry Placeholder="Email address" Keyboard="Email" />
+                        <Picker Title="Country" AutomationId="sample-theme-fields-picker">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Australia</x:String>
+                                    <x:String>Canada</x:String>
+                                    <x:String>Netherlands</x:String>
+                                    <x:String>United States</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                        <!-- Side by side when both fit; FullThemesPage.xaml.cs stacks them on narrow stages. -->
+                        <Grid x:Name="DateTimeRow" ColumnDefinitions="*,*" ColumnSpacing="12" RowSpacing="12">
+                            <DatePicker AutomationId="sample-theme-fields-date" />
+                            <TimePicker x:Name="FieldsTime" Grid.Column="1" AutomationId="sample-theme-fields-time" />
+                        </Grid>
+                        <Editor Placeholder="Notes" HeightRequest="96" AutomationId="sample-theme-fields-editor" />
+                    </VerticalStackLayout>
+                </Border>
+                <ControlExample.Options>
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Theme" Style="{StaticResource OptionLabel}" />
+                        <Picker x:Name="FieldsTheme"
+                                SelectedIndexChanged="OnThemeChanged"
+                                AutomationId="option-theme-fields" />
+                    </VerticalStackLayout>
+                </ControlExample.Options>
+                <ControlExample.Substitutions>
+                    <Substitution x:Name="FieldsThemeSubstitution" Key="Theme" IsExpression="True" />
+                </ControlExample.Substitutions>
+            </ControlExample>
+
+            <RelatedItems />
+        </VerticalStackLayout>
+    </ScrollView>
+</SamplePage>

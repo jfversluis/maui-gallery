@@ -12,7 +12,7 @@ internal static class SkiaWebPlatformNotes
         ["file-picker"] = new(
             "Not available in the browser yet",
             $"{PlatformNeutral} can't create a FilePickerFileType or PickOptions, so these samples can't run here. Browser "
-            + "apps pick files with an accept string instead: FilePicker.Default.PickAsync(\"image/*\") from Platform.Maui.Skia.Web.Essentials."),
+            + "apps pick files with an accept string instead: FilePicker.Default.PickAsync(\"image/*\") from Platform.Maui.Web.Essentials."),
         ["preferences-and-secure-storage"] = new(
             "SecureStorage isn't available in the browser",
             "A browser has no protected place for secrets, so SecureStorage throws PlatformNotSupportedException. Preferences "
