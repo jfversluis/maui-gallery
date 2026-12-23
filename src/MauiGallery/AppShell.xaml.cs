@@ -19,10 +19,6 @@ public partial class AppShell : Shell
     internal static readonly bool IsDesktop = DeviceInfo.Platform == DevicePlatform.WinUI || DeviceInfo.Platform == DevicePlatform.MacCatalyst
         || DeviceInfo.Platform == DevicePlatform.macOS || OperatingSystem.IsLinux();
 
-    // TODO(maui-bug): the AppKit backend has no button to open a collapsed flyout, so on macOS the sidebar stays docked
-    // at every window width, as in other Mac apps.
-    private static readonly bool KeepsSidebarDocked = DeviceInfo.Platform == DevicePlatform.macOS;
-
     /// <param name="createSidebar">
     /// Creates the sidebar. Phones navigate with tabs and never show it, so it is only created once a window needs it.
     /// </param>
@@ -94,7 +90,6 @@ public partial class AppShell : Shell
         {
             NavigationChrome.Tabs => FlyoutBehavior.Disabled,
             NavigationChrome.DockedSidebar => FlyoutBehavior.Locked,
-            _ when KeepsSidebarDocked => FlyoutBehavior.Locked,
             _ => FlyoutBehavior.Flyout,
         };
 

@@ -13,44 +13,36 @@ internal sealed class LinuxPlatformNotes : IPlatformNotes
     private static readonly Dictionary<string, PlatformNote> Notes = new(StringComparer.Ordinal)
     {
         ["menu-bar"] = new(
-            "Only the app's own menus show on Linux",
-            $"{Backend} builds the GTK menu bar once, from the Shell's MenuBarItems. Menus a page adds don't join it, a "
-            + "MenuFlyoutSubItem shows as a plain item without its submenu, shortcuts aren't shown or wired up, and changes "
-            + "made at run time (new menus, Text, IsEnabled) don't reach it."),
+            "Page menus don't show on Linux",
+            $"{Backend} builds the GTK menu bar from the Shell's MenuBarItems and follows changes to them, but menus a "
+            + "page adds don't join it in a Shell app, and shortcuts aren't shown."),
         ["keyboard-accelerators"] = new(
             "Shortcuts don't run on Linux yet",
             $"{Backend} doesn't connect KeyboardAccelerators to GTK shortcuts, and menus a page adds don't show in the menu "
             + "bar, so the shortcuts on this page do nothing. The app's own menu items run when clicked."),
         ["context-menu"] = new(
-            "Right-clicking closes the app on Linux",
-            $"{Backend} shows ContextFlyout as a GTK popover menu without submenus, but opening it currently ends the app, "
-            + "so don't right-click the samples on this page."),
-        ["shell"] = new(
-            "The sidebar is missing on Linux",
-            $"{Backend} shows the Shell's sections as tabs and doesn't show FlyoutContent, so the gallery's sidebar is "
-            + "missing."),
+            "Menu items have no icons on Linux",
+            $"{Backend} shows ContextFlyout as a GTK popover menu, but without the items' IconImageSource."),
         ["carousel-view"] = new(
-            "CarouselView ignores ItemTemplate on Linux",
-            $"{Backend} shows each item's ToString() instead of its ItemTemplate."),
+            "No peek on Linux",
+            $"{Backend} shows one item at a time, so PeekAreaInsets doesn't reveal the neighboring items."),
         ["indicator-view"] = new(
-            "CarouselView ignores ItemTemplate on Linux",
-            $"{Backend} shows each item's ToString() instead of the CarouselView's ItemTemplate. The indicators work."),
+            "Custom indicators don't show on Linux",
+            $"{Backend} draws its own dots and ignores IndicatorTemplate, so \"Design your own indicators\" shows the "
+            + "standard dots."),
         ["collection-view"] = new(
-            "Grid layouts don't work on Linux",
-            $"{Backend} shows CollectionView as a GTK list: VerticalGrid and HorizontalGrid show one column without Span, "
-            + "and HorizontalList draws its items on top of each other."),
+            "Loading more doesn't work on Linux",
+            $"{Backend} lays out lists and grids, but doesn't support RemainingItemsThreshold, so \"Load more as people "
+            + "scroll\" never loads the next page."),
         ["swipe-view"] = new(
-            "SwipeView content doesn't show on Linux",
-            $"{Backend} doesn't draw this page's SwipeView content yet, so there's nothing to swipe."),
+            "Execute mode doesn't run on Linux",
+            $"{Backend} reveals the SwipeItems, but a full swipe in Execute mode opens the row like Reveal mode instead "
+            + "of running the first item."),
         ["radio-button"] = new(
             "Some radio buttons look like check boxes on Linux",
             $"{Backend} draws a RadioButton without a GroupName as a square GTK check button, though choosing one still "
             + "unchecks the others. It shows only text Content and ignores ControlTemplate, so the last two samples show "
             + "plain buttons."),
-        ["brushes"] = new(
-            "Shape gradients don't show on Linux",
-            $"{Backend} paints gradient backgrounds, but fills and strokes shapes with solid colors only, so the "
-            + "RadialGradientBrush ellipse doesn't show."),
         ["handler-customization"] = new(
             "Handler customizations don't run on Linux",
             $"{Backend} has its own handler types, whose mappers don't include .NET MAUI's EntryHandler.Mapper and "
@@ -66,10 +58,6 @@ internal sealed class LinuxPlatformNotes : IPlatformNotes
         ["map"] = new(
             "No maps on Linux yet",
             $"{Backend} has no Map handler, so the map stays empty."),
-        ["web-view"] = new(
-            "Local pages don't load on Linux yet",
-            $"WebView is WebKitGTK and loads web addresses, but {Backend} doesn't resolve a file from Resources/Raw, so "
-            + "the bundled page shows an error."),
         ["hybrid-web-view"] = new(
             "Not available on Linux yet",
             $"{Backend} has no HybridWebView handler, so this page explains the control instead of showing it."),

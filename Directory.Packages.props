@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiLinuxGtk4Version Condition="'$(MauiLinuxGtk4Version)' == ''">0.1.0-preview.17.26612.1</MauiLinuxGtk4Version>
+    <MauiLinuxGtk4Version Condition="'$(MauiLinuxGtk4Version)' == ''">0.1.0-preview.19.26623.4</MauiLinuxGtk4Version>
   </PropertyGroup>
 
   <ItemGroup Label="Linux">
@@ -39,7 +39,7 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <MauiMacOSVersion Condition="'$(MauiMacOSVersion)' == ''">0.1.0-preview.17.26612.1</MauiMacOSVersion>
+    <MauiMacOSVersion Condition="'$(MauiMacOSVersion)' == ''">0.1.0-preview.19.26623.4</MauiMacOSVersion>
   </PropertyGroup>
 
   <ItemGroup Label="macOS">
